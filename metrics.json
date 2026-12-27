@@ -1,0 +1,652 @@
+{
+  "B2": {
+    "matrix": [
+      [
+        4,
+        23,
+        0,
+        3
+      ],
+      [
+        8,
+        22,
+        0,
+        0
+      ],
+      [
+        0,
+        3,
+        0,
+        9
+      ],
+      [
+        2,
+        4,
+        0,
+        3
+      ]
+    ],
+    "classes": {
+      "VERIFIED": {
+        "precision": 0.2857142857142857,
+        "recall": 0.13333333333333333,
+        "f1": 0.18181818181818182,
+        "FPR": 0.19607843137254902,
+        "FNR": 0.8666666666666667
+      },
+      "CONTRADICTED": {
+        "precision": 0.4230769230769231,
+        "recall": 0.7333333333333333,
+        "f1": 0.5365853658536586,
+        "FPR": 0.5882352941176471,
+        "FNR": 0.26666666666666666
+      },
+      "UNSUPPORTED": {
+        "precision": 0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "FPR": 0.0,
+        "FNR": 1.0
+      },
+      "UNVERIFIABLE": {
+        "precision": 0.2,
+        "recall": 0.3333333333333333,
+        "f1": 0.25,
+        "FPR": 0.16666666666666666,
+        "FNR": 0.6666666666666666
+      }
+    },
+    "macro": 0.2421008869179601,
+    "accuracy": 0.35802469135802467,
+    "coverage": 0.8148148148148148,
+    "abstention": 0.18518518518518517,
+    "selective": 0.3939393939393939,
+    "evidence": 0.0,
+    "ms": 0.069625,
+    "categories": {
+      "absent": 0.0,
+      "aggregation": 1.0,
+      "alias": 0.5,
+      "approximation": 0.0,
+      "causality": 0.0,
+      "change": 0.0,
+      "chart": 0.5,
+      "column": 1.0,
+      "count": 1.0,
+      "denominator": 0.3333333333333333,
+      "empty": 0.0,
+      "fabrication": 1.0,
+      "filter": 1.0,
+      "generalization": 0.0,
+      "implicit cause": 0.0,
+      "mean": 0.0,
+      "median": 0.0,
+      "missing": 0.16666666666666666,
+      "paraphrase": 0.0,
+      "period": 0.0,
+      "scope": 0.5,
+      "trend": 0.0,
+      "vague": 1.0
+    },
+    "accuracy_ci": [
+      0.3333333333333333,
+      0.4074074074074074
+    ]
+  },
+  "no_method": {
+    "matrix": [
+      [
+        27,
+        0,
+        0,
+        3
+      ],
+      [
+        15,
+        15,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        3,
+        9
+      ],
+      [
+        0,
+        0,
+        0,
+        9
+      ]
+    ],
+    "classes": {
+      "VERIFIED": {
+        "precision": 0.6428571428571429,
+        "recall": 0.9,
+        "f1": 0.75,
+        "FPR": 0.29411764705882354,
+        "FNR": 0.1
+      },
+      "CONTRADICTED": {
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "FPR": 0.0,
+        "FNR": 0.5
+      },
+      "UNSUPPORTED": {
+        "precision": 1.0,
+        "recall": 0.25,
+        "f1": 0.4,
+        "FPR": 0.0,
+        "FNR": 0.75
+      },
+      "UNVERIFIABLE": {
+        "precision": 0.42857142857142855,
+        "recall": 1.0,
+        "f1": 0.6,
+        "FPR": 0.16666666666666666,
+        "FNR": 0.0
+      }
+    },
+    "macro": 0.6041666666666666,
+    "accuracy": 0.6666666666666666,
+    "coverage": 0.7037037037037037,
+    "abstention": 0.25925925925925924,
+    "selective": 0.7368421052631579,
+    "evidence": 1.0,
+    "ms": 0.15075,
+    "categories": {
+      "absent": 1.0,
+      "aggregation": 0.0,
+      "alias": 1.0,
+      "approximation": 1.0,
+      "causality": 0.0,
+      "change": 1.0,
+      "chart": 1.0,
+      "column": 0.0,
+      "count": 1.0,
+      "denominator": 0.0,
+      "empty": 1.0,
+      "fabrication": 1.0,
+      "filter": 0.0,
+      "generalization": 0.0,
+      "implicit cause": 0.0,
+      "mean": 1.0,
+      "median": 1.0,
+      "missing": 1.0,
+      "paraphrase": 0.0,
+      "period": 0.0,
+      "scope": 1.0,
+      "trend": 1.0,
+      "vague": 1.0
+    },
+    "accuracy_ci": [
+      0.6666666666666666,
+      0.6666666666666666
+    ]
+  },
+  "no_adapt": {
+    "matrix": [
+      [
+        24,
+        0,
+        0,
+        6
+      ],
+      [
+        0,
+        27,
+        0,
+        3
+      ],
+      [
+        0,
+        0,
+        9,
+        3
+      ],
+      [
+        0,
+        0,
+        0,
+        9
+      ]
+    ],
+    "classes": {
+      "VERIFIED": {
+        "precision": 1.0,
+        "recall": 0.8,
+        "f1": 0.8888888888888888,
+        "FPR": 0.0,
+        "FNR": 0.2
+      },
+      "CONTRADICTED": {
+        "precision": 1.0,
+        "recall": 0.9,
+        "f1": 0.9473684210526315,
+        "FPR": 0.0,
+        "FNR": 0.1
+      },
+      "UNSUPPORTED": {
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "FPR": 0.0,
+        "FNR": 0.25
+      },
+      "UNVERIFIABLE": {
+        "precision": 0.42857142857142855,
+        "recall": 1.0,
+        "f1": 0.6,
+        "FPR": 0.16666666666666666,
+        "FNR": 0.0
+      }
+    },
+    "macro": 0.8233500417710944,
+    "accuracy": 0.8518518518518519,
+    "coverage": 0.6296296296296297,
+    "abstention": 0.25925925925925924,
+    "selective": 1.0,
+    "evidence": 1.0,
+    "ms": 0.152042,
+    "categories": {
+      "absent": 1.0,
+      "aggregation": 1.0,
+      "alias": 0.0,
+      "approximation": 1.0,
+      "causality": 1.0,
+      "change": 1.0,
+      "chart": 1.0,
+      "column": 1.0,
+      "count": 1.0,
+      "denominator": 1.0,
+      "empty": 1.0,
+      "fabrication": 1.0,
+      "filter": 1.0,
+      "generalization": 1.0,
+      "implicit cause": 0.0,
+      "mean": 1.0,
+      "median": 1.0,
+      "missing": 1.0,
+      "paraphrase": 0.0,
+      "period": 1.0,
+      "scope": 1.0,
+      "trend": 1.0,
+      "vague": 1.0
+    },
+    "accuracy_ci": [
+      0.8518518518518519,
+      0.8518518518518519
+    ]
+  },
+  "no_graph": {
+    "matrix": [
+      [
+        27,
+        0,
+        0,
+        3
+      ],
+      [
+        3,
+        27,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        9,
+        3
+      ],
+      [
+        0,
+        0,
+        0,
+        9
+      ]
+    ],
+    "classes": {
+      "VERIFIED": {
+        "precision": 0.9,
+        "recall": 0.9,
+        "f1": 0.9,
+        "FPR": 0.058823529411764705,
+        "FNR": 0.1
+      },
+      "CONTRADICTED": {
+        "precision": 1.0,
+        "recall": 0.9,
+        "f1": 0.9473684210526315,
+        "FPR": 0.0,
+        "FNR": 0.1
+      },
+      "UNSUPPORTED": {
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "FPR": 0.0,
+        "FNR": 0.25
+      },
+      "UNVERIFIABLE": {
+        "precision": 0.6,
+        "recall": 1.0,
+        "f1": 0.75,
+        "FPR": 0.08333333333333333,
+        "FNR": 0.0
+      }
+    },
+    "macro": 0.8636278195488721,
+    "accuracy": 0.8888888888888888,
+    "coverage": 0.7037037037037037,
+    "abstention": 0.18518518518518517,
+    "selective": 0.9473684210526315,
+    "evidence": 1.0,
+    "ms": 0.149375,
+    "categories": {
+      "absent": 1.0,
+      "aggregation": 1.0,
+      "alias": 1.0,
+      "approximation": 1.0,
+      "causality": 1.0,
+      "change": 1.0,
+      "chart": 0.5,
+      "column": 1.0,
+      "count": 1.0,
+      "denominator": 1.0,
+      "empty": 1.0,
+      "fabrication": 1.0,
+      "filter": 1.0,
+      "generalization": 1.0,
+      "implicit cause": 0.0,
+      "mean": 1.0,
+      "median": 1.0,
+      "missing": 1.0,
+      "paraphrase": 0.0,
+      "period": 1.0,
+      "scope": 1.0,
+      "trend": 1.0,
+      "vague": 1.0
+    },
+    "accuracy_ci": [
+      0.8888888888888888,
+      0.8888888888888888
+    ]
+  },
+  "full": {
+    "matrix": [
+      [
+        27,
+        0,
+        0,
+        3
+      ],
+      [
+        0,
+        30,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        9,
+        3
+      ],
+      [
+        0,
+        0,
+        0,
+        9
+      ]
+    ],
+    "classes": {
+      "VERIFIED": {
+        "precision": 1.0,
+        "recall": 0.9,
+        "f1": 0.9473684210526315,
+        "FPR": 0.0,
+        "FNR": 0.1
+      },
+      "CONTRADICTED": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "FPR": 0.0,
+        "FNR": 0.0
+      },
+      "UNSUPPORTED": {
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "FPR": 0.0,
+        "FNR": 0.25
+      },
+      "UNVERIFIABLE": {
+        "precision": 0.6,
+        "recall": 1.0,
+        "f1": 0.75,
+        "FPR": 0.08333333333333333,
+        "FNR": 0.0
+      }
+    },
+    "macro": 0.8886278195488722,
+    "accuracy": 0.9259259259259259,
+    "coverage": 0.7037037037037037,
+    "abstention": 0.18518518518518517,
+    "selective": 1.0,
+    "evidence": 1.0,
+    "ms": 0.149709,
+    "categories": {
+      "absent": 1.0,
+      "aggregation": 1.0,
+      "alias": 1.0,
+      "approximation": 1.0,
+      "causality": 1.0,
+      "change": 1.0,
+      "chart": 1.0,
+      "column": 1.0,
+      "count": 1.0,
+      "denominator": 1.0,
+      "empty": 1.0,
+      "fabrication": 1.0,
+      "filter": 1.0,
+      "generalization": 1.0,
+      "implicit cause": 0.0,
+      "mean": 1.0,
+      "median": 1.0,
+      "missing": 1.0,
+      "paraphrase": 0.0,
+      "period": 1.0,
+      "scope": 1.0,
+      "trend": 1.0,
+      "vague": 1.0
+    },
+    "accuracy_ci": [
+      0.9259259259259259,
+      0.9259259259259259
+    ]
+  },
+  "B1": {
+    "matrix": [
+      [
+        21,
+        4,
+        2,
+        3
+      ],
+      [
+        10,
+        14,
+        6,
+        0
+      ],
+      [
+        0,
+        2,
+        7,
+        3
+      ],
+      [
+        0,
+        4,
+        2,
+        3
+      ]
+    ],
+    "classes": {
+      "VERIFIED": {
+        "precision": 0.6774193548387096,
+        "recall": 0.7,
+        "f1": 0.6885245901639344,
+        "FPR": 0.19607843137254902,
+        "FNR": 0.3
+      },
+      "CONTRADICTED": {
+        "precision": 0.5833333333333334,
+        "recall": 0.4666666666666667,
+        "f1": 0.5185185185185185,
+        "FPR": 0.19607843137254902,
+        "FNR": 0.5333333333333333
+      },
+      "UNSUPPORTED": {
+        "precision": 0.4117647058823529,
+        "recall": 0.5833333333333334,
+        "f1": 0.4827586206896552,
+        "FPR": 0.14492753623188406,
+        "FNR": 0.4166666666666667
+      },
+      "UNVERIFIABLE": {
+        "precision": 0.3333333333333333,
+        "recall": 0.3333333333333333,
+        "f1": 0.3333333333333333,
+        "FPR": 0.08333333333333333,
+        "FNR": 0.6666666666666666
+      }
+    },
+    "macro": 0.5057837656763604,
+    "accuracy": 0.5555555555555556,
+    "coverage": 0.6790123456790124,
+    "abstention": 0.1111111111111111,
+    "selective": 0.6363636363636364,
+    "evidence": 0.0,
+    "ms": 1109.2140756296296,
+    "categories": {
+      "absent": 0.0,
+      "aggregation": 0.0,
+      "alias": 0.8333333333333334,
+      "approximation": 0.0,
+      "causality": 1.0,
+      "change": 0.0,
+      "chart": 0.8333333333333334,
+      "column": 0.6666666666666666,
+      "count": 0.6666666666666666,
+      "denominator": 0.0,
+      "empty": 0.0,
+      "fabrication": 0.0,
+      "filter": 0.3333333333333333,
+      "generalization": 0.3333333333333333,
+      "implicit cause": 1.0,
+      "mean": 1.0,
+      "median": 0.0,
+      "missing": 0.6666666666666666,
+      "paraphrase": 1.0,
+      "period": 1.0,
+      "scope": 0.8333333333333334,
+      "trend": 0.6666666666666666,
+      "vague": 1.0
+    }
+  },
+  "B3": {
+    "matrix": [
+      [
+        25,
+        1,
+        1,
+        3
+      ],
+      [
+        8,
+        16,
+        6,
+        0
+      ],
+      [
+        0,
+        3,
+        4,
+        5
+      ],
+      [
+        0,
+        6,
+        0,
+        3
+      ]
+    ],
+    "classes": {
+      "VERIFIED": {
+        "precision": 0.7575757575757576,
+        "recall": 0.8333333333333334,
+        "f1": 0.7936507936507936,
+        "FPR": 0.1568627450980392,
+        "FNR": 0.16666666666666666
+      },
+      "CONTRADICTED": {
+        "precision": 0.6153846153846154,
+        "recall": 0.5333333333333333,
+        "f1": 0.5714285714285714,
+        "FPR": 0.19607843137254902,
+        "FNR": 0.4666666666666667
+      },
+      "UNSUPPORTED": {
+        "precision": 0.36363636363636365,
+        "recall": 0.3333333333333333,
+        "f1": 0.34782608695652173,
+        "FPR": 0.10144927536231885,
+        "FNR": 0.6666666666666666
+      },
+      "UNVERIFIABLE": {
+        "precision": 0.2727272727272727,
+        "recall": 0.3333333333333333,
+        "f1": 0.3,
+        "FPR": 0.1111111111111111,
+        "FNR": 0.6666666666666666
+      }
+    },
+    "macro": 0.5032263630089717,
+    "accuracy": 0.5925925925925926,
+    "coverage": 0.7283950617283951,
+    "abstention": 0.13580246913580246,
+    "selective": 0.6949152542372882,
+    "evidence": 0.0,
+    "ms": 935.7858935185185,
+    "categories": {
+      "absent": 0.0,
+      "aggregation": 0.0,
+      "alias": 1.0,
+      "approximation": 0.0,
+      "causality": 0.6666666666666666,
+      "change": 0.0,
+      "chart": 0.8333333333333334,
+      "column": 1.0,
+      "count": 1.0,
+      "denominator": 0.3333333333333333,
+      "empty": 0.0,
+      "fabrication": 0.0,
+      "filter": 0.0,
+      "generalization": 0.0,
+      "implicit cause": 0.6666666666666666,
+      "mean": 1.0,
+      "median": 1.0,
+      "missing": 0.8333333333333334,
+      "paraphrase": 1.0,
+      "period": 1.0,
+      "scope": 0.5,
+      "trend": 1.0,
+      "vague": 1.0
+    }
+  }
+}
