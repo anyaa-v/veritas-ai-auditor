@@ -39,3 +39,9 @@ python3 pages/test_site.py https://anyaa-v.github.io/veritas-ai-auditor/ ../veri
 The build checks 149 plotted values and E007 counts against the archived case records. Run `python3 pages/check_metrics.py` to repeat this check independently. The startup test uses software WebGL, interrupts the Python download and verifies recovery with revised input. Small screens and reduced-motion browsers use a static prism.
 
 The site test uses desktop Chrome and mobile emulation, navigates the archive and all nine result panels, starts a sample audit, then disables network access before uploading a fresh CSV. It compares six exported results against native V1, including the input hash, filters, selected rows, verdicts and numeric results. It also checks independently calculated values on two CSVs, including a filtered sum built through the guided form. These checks leave all experiments unchanged. See NOTICE.txt for attribution.
+
+## Production regression checks
+
+Run `python3 pages/test_production.py https://anyaa-v.github.io/veritas-ai-auditor/` with Playwright and Chrome. The test observes the projected mesh draw calls, checks the camera uniform after scrolling and compares rendered frames. It disconnects the browser before uploading six invalid files and two versions of a small table. It checks 16 manually specified results against JSON exports, then compares the trace with the native engine. The companion site test covers two other datasets and emulated mobile layouts.
+
+The WebGL2 renderer combines a perspective mesh with glass ray tracing. The scene follows the scroll position and the E009 stages. Reduced motion, small screens, data saving or a missing WebGL context retain the static image. Slow frames lower the resolution and particle count. Audit execution has no graphics dependency.

@@ -71,3 +71,9 @@ The validated compiler got 2/32 new controlled statements and 9/16 report senten
 ## Visual assets
 
 The original prism illustration was generated for this project. Manrope and Newsreader are served locally under the [Manrope license](web/manrope-license.txt) and [Newsreader license](web/newsreader-license.txt). UCI and TableBench data retain the terms and attribution listed in the [expansion notes](expansion/README.md) and [V2 data notes](v2/README.md).
+
+### Reading the final results
+
+The [public investigation](https://anyaa-v.github.io/veritas-ai-auditor/#investigation) follows a single archived E009 case. Use [Audit Lab](https://anyaa-v.github.io/veritas-ai-auditor/#lab) for new calculations. Try `Count rows is 24` on Orders and change 24 to 23 before exporting the second result.
+
+The [expanded evaluation](expansion/README.md) separates controlled UCI cases from Qwen prose and converted TableBench questions. V1 abstained on all 96 E004 paraphrases. In the [semantic evaluation](v2/README.md), E007 and E008 use the same 32 inputs. E009 produced nine correct V2 contradictions, five with correct evidence. Run `python3 pages/check_metrics.py` to verify chart values against case records. See [production checks](pages/README.md#production-regression-checks) for browser tests.

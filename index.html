@@ -91,38 +91,41 @@
     </header>
     <main id="main" tabindex="-1">
       <section id="overview" class="page">
-        <div class="hero">
-          <div class="optics" aria-hidden="true">
-            <img src="/prism.png" alt="" /><canvas id="glass"></canvas
-            ><span class="optic-label inputbeam">AI claim</span
-            ><span class="optic-label calcbeam">Calculation</span
-            ><span class="optic-label proofbeam">Evidence</span
-            ><span class="optic-label verdictbeam">Verdict</span
-            ><svg viewBox="0 0 1536 1024">
-              <path d="M0 450 495 475 947 435 1536 305" />
-              <path d="M495 475 945 435 1536 548" />
-              <circle cx="495" cy="475" r="6" />
-              <circle cx="945" cy="435" r="5" />
-            </svg>
-          </div>
-          <button id="motion" hidden aria-label="Pause prism animation">
-            Ⅱ
-          </button>
-          <div class="wrap copy">
-            <div class="kicker">
-              <span class="dot"></span> Evidence-grounded AI auditor
+        <div id="journey">
+          <div class="hero">
+            <div class="optics" aria-hidden="true">
+              <img src="/prism.png" alt="" /><canvas id="glass"></canvas
+              ><span class="optic-label inputbeam">AI claim</span
+              ><span class="optic-label calcbeam">Calculation</span
+              ><span class="optic-label proofbeam">Evidence</span
+              ><span class="optic-label verdictbeam">Verdict</span
+              ><svg viewBox="0 0 1536 1024">
+                <path d="M0 450 495 475 947 435 1536 305" />
+                <path d="M495 475 945 435 1536 548" />
+                <circle cx="495" cy="475" r="6" />
+                <circle cx="945" cy="435" r="5" />
+              </svg>
             </div>
-            <h1>Correct answer.<br /><em>Wrong evidence.</em></h1>
-            <p>
-              Check AI claims against your CSV. See the reported value, the
-              actual result and the calculation behind it.
-            </p>
-            <div class="actions">
-              <a href="#lab" class="primary"
-                >Start an Audit <svg><use href="#arrow" /></svg></a
-              ><a href="#investigation" class="secondary"
-                ><span class="play">▶</span> Replay a real case</a
-              >
+            <button id="motion" hidden aria-label="Pause prism animation">
+              Ⅱ
+            </button>
+            <div class="wrap copy">
+              <div class="kicker">
+                <span class="dot"></span> Evidence-grounded AI auditor
+              </div>
+              <h1>Correct answer.<br /><em>Wrong evidence.</em></h1>
+              <p>
+                Check AI claims against your CSV. See the reported value, the
+                actual result and the calculation behind it.
+              </p>
+              <div class="actions">
+                <a href="#lab" class="primary"
+                  >Start an Audit <svg><use href="#arrow" /></svg></a
+                ><a href="#investigation" class="secondary"
+                  ><span class="play">▶</span> Replay a real case</a
+                >
+              </div>
+              <div id="chapter" class="mono"></div>
             </div>
           </div>
         </div>
@@ -161,6 +164,7 @@
         <div class="kicker">
           Archived replay · E009 &nbsp; / &nbsp; N01 &nbsp; · &nbsp; Qwen3 8B
         </div>
+        <div id="lens" aria-hidden="true"></div>
         <h2>Inside the <em>calculation.</em></h2>
         <div class="invest">
           <div>
@@ -217,8 +221,8 @@
               ><button id="help" class="link">Syntax guide</button>
             </div>
             <p class="note" id="formatNote">
-              Use one structured claim per line. Build a claim below or follow
-              the examples.
+              Try “Sum units is 800” or “Count rows is 24”. Enter one claim per
+              line. See the syntax guide for more examples.
             </p>
             <details id="builder">
               <summary>Build a claim</summary>

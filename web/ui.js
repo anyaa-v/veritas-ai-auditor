@@ -98,6 +98,7 @@ const stages = [
 function showStep(i) {
   clearTimeout(timer);
   step = i;
+  document.dispatchEvent(new CustomEvent("camera", { detail: i }));
   const title = stages[i],
     trace = archive.traces.V2[0],
     ref = archive.references[0],
