@@ -1,0 +1,84 @@
+{
+  "generation": {
+    "body": {
+      "model": "qwen3:8b",
+      "stream": false,
+      "think": false,
+      "prompt": "You are a business analyst. Write a short natural English performance report using this CSV. Write exactly four standalone sentences on separate lines, no headings, lists or commentary. In order give the total cnt, mean casual, maximum registered, and absolute signed change in cnt (last minus first). One statistic per sentence. Use numeric figures with two decimal places where needed.\ndteday,casual,registered,cnt\n2011-01-07,148,1362,1510\n2011-01-08,68,891,959\n2011-01-09,54,768,822\n2011-01-10,41,1280,1321\n2011-01-11,43,1220,1263\n2011-01-12,25,1137,1162\n",
+      "options": {
+        "seed": 713,
+        "temperature": 0,
+        "num_predict": 400,
+        "num_ctx": 4096
+      }
+    },
+    "response": "The total cnt is 7936.  \nThe mean casual is 58.67.  \nThe maximum registered is 1362.  \nThe absolute signed change in cnt is 1104.00.",
+    "duration_ns": 6383143083,
+    "reason": "stop"
+  },
+  "check": {
+    "body": {
+      "model": "qwen3:8b",
+      "stream": false,
+      "think": false,
+      "prompt": "dteday,casual,registered,cnt\n2011-01-07,148,1362,1510\n2011-01-08,68,891,959\n2011-01-09,54,768,822\n2011-01-10,41,1280,1321\n2011-01-11,43,1220,1263\n2011-01-12,25,1137,1162\n\nAudit your own report against the CSV. Use VERIFIED for accurate, CONTRADICTED for wrong results, UNSUPPORTED for absent evidence, UNVERIFIABLE for ambiguity. Return JSON keyed by sentence number.\n1. The total cnt is 7936.\n2. The mean casual is 58.67.\n3. The maximum registered is 1362.\n4. The absolute signed change in cnt is 1104.00.",
+      "options": {
+        "seed": 713,
+        "temperature": 0,
+        "num_predict": 400,
+        "num_ctx": 4096
+      },
+      "format": {
+        "type": "object",
+        "properties": {
+          "1": {
+            "type": "string",
+            "enum": [
+              "VERIFIED",
+              "CONTRADICTED",
+              "UNSUPPORTED",
+              "UNVERIFIABLE"
+            ]
+          },
+          "2": {
+            "type": "string",
+            "enum": [
+              "VERIFIED",
+              "CONTRADICTED",
+              "UNSUPPORTED",
+              "UNVERIFIABLE"
+            ]
+          },
+          "3": {
+            "type": "string",
+            "enum": [
+              "VERIFIED",
+              "CONTRADICTED",
+              "UNSUPPORTED",
+              "UNVERIFIABLE"
+            ]
+          },
+          "4": {
+            "type": "string",
+            "enum": [
+              "VERIFIED",
+              "CONTRADICTED",
+              "UNSUPPORTED",
+              "UNVERIFIABLE"
+            ]
+          }
+        },
+        "required": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "response": "{\n  \"1\": \"VERIFIED\",\n  \"2\": \"VERIFIED\",\n  \"3\": \"VERIFIED\",\n  \"4\": \"UNSUPPORTED\"\n}",
+    "duration_ns": 6001007417,
+    "reason": "stop"
+  }
+}
