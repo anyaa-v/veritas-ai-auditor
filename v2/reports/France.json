@@ -1,0 +1,44 @@
+{
+  "request": {
+    "model": "qwen3:8b",
+    "stream": false,
+    "think": false,
+    "prompt": "Write a polished short narrative report in English prose for a manager. Each JSON field must be a complete standalone English sentence including the metric name and its value. Use digits, no other numbers or dates. Round to two decimals. Use varied natural wording.\nperiod,units,orders,lines\n201102,5340,21,419\n201103,8690,25,545\n201104,2287,14,226\n201105,9788,39,723\n201106,9705,31,590\n201107,5664,22,448\n201108,7958,28,569\n",
+    "options": {
+      "temperature": 0,
+      "seed": 713,
+      "num_ctx": 4096,
+      "num_predict": 320
+    },
+    "format": {
+      "type": "object",
+      "properties": {
+        "sentence about the total units": {
+          "type": "string"
+        },
+        "sentence about the average orders": {
+          "type": "string"
+        },
+        "sentence about the median lines": {
+          "type": "string"
+        },
+        "sentence about the number of data rows": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "sentence about the total units",
+        "sentence about the average orders",
+        "sentence about the median lines",
+        "sentence about the number of data rows"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "response": "{\n  \"sentence about the total units\": \"The total units for the period is 5340.\",\n  \"sentence about the average orders\": \"The average orders for the period is 21.\",\n  \"sentence about the median lines\": \"The median lines for the period is 419.\",\n  \"sentence about the number of data rows\": \"The number of data rows for the period is 21.\"\n}",
+  "done_reason": "stop",
+  "total_duration": 13271508041,
+  "eval_count": 94,
+  "prompt_eval_count": 207,
+  "model": "qwen3:8b"
+}
