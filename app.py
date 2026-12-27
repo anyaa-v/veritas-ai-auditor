@@ -41,10 +41,10 @@ class Handler(BaseHTTPRequestHandler):
             t = x["report"]
             if len(t) > 5000 or t.count(";") + t.count("\n") > 80:
                 raise ValueError("Shorten the report")
-            mode=x.get('mode','offline')
-            if mode not in ('offline','semantic'):
-                raise ValueError('Unknown audit mode')
-            claims=semantic_audit(d,t) if mode=='semantic' else audit(d,t)
+            mode = x.get("mode", "offline")
+            if mode not in ("offline", "semantic"):
+                raise ValueError("Unknown audit mode")
+            claims = semantic_audit(d, t) if mode == "semantic" else audit(d, t)
             self.reply(
                 json.dumps(
                     dict(mode=mode, profile=profile(d), claims=claims), allow_nan=False
@@ -56,4 +56,6 @@ class Handler(BaseHTTPRequestHandler):
 
 if __name__ == "__main__":
     os.chdir(Path(__file__).parent)
-    HTTPServer(("127.0.0.1", int(os.environ.get("VERITAS_PORT","18473"))), Handler).serve_forever()
+    HTTPServer(
+        ("127.0.0.1", int(os.environ.get("VERITAS_PORT", "18473"))), Handler
+    ).serve_forever()

@@ -1,0 +1,38 @@
+{
+  "request": {
+    "model": "qwen3:8b",
+    "stream": false,
+    "think": false,
+    "prompt": "Check this claim against the CSV. VERIFIED if all claims are correct, CONTRADICTED for a wrong value or denominator, UNSUPPORTED for causal conclusions or absent evidence, UNVERIFIABLE for ambiguity or incompatible units. Use absolute tolerance 0.005.\nsite,batch,delay_min,tests,errors,status\nDelta,1,12,41,3,pass\nRidge,1,30,55,8,fail\nDelta,2,24,62,2,pass\nRidge,2,18,43,4,pass\nDelta,3,,37,1,pass\nRidge,3,42,71,9,fail\nDelta,4,16,52,3,fail\nRidge,4,26,49,5,pass\n\nClaim: Failures made up 37.5% of all records, using 7 as the denominator.",
+    "options": {
+      "temperature": 0,
+      "seed": 713,
+      "num_ctx": 4096,
+      "num_predict": 60
+    },
+    "format": {
+      "type": "object",
+      "properties": {
+        "answer": {
+          "type": "string",
+          "enum": [
+            "VERIFIED",
+            "CONTRADICTED",
+            "UNSUPPORTED",
+            "UNVERIFIABLE"
+          ]
+        }
+      },
+      "required": [
+        "answer"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "response": "{\"answer\": \"CONTRADICTED\"}",
+  "done_reason": "stop",
+  "total_duration": 1864847542,
+  "eval_count": 11,
+  "prompt_eval_count": 219,
+  "model": "qwen3:8b"
+}
