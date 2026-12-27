@@ -1,0 +1,9 @@
+VERITAS browser build
+The same V1 engine used in the research repository runs in a dedicated Web Worker.
+Project source and dataset attribution: https://github.com/anyaa-v/veritas-ai-auditor
+Bike Sharing, H. Fanaee-T, UCI, https://archive.ics.uci.edu/dataset/275/bike-sharing-dataset
+Seven daily observations, selected columns, CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+Pyodide 0.27.7, MPL 2.0. Unmodified release files. Source: https://github.com/pyodide/pyodide/tree/0.27.7
+Python 3.12: https://docs.python.org/3.12/license.html
+The wheels for pandas, NumPy, python-dateutil, six and pytz include their package notices.
+Font licenses are included with the site.

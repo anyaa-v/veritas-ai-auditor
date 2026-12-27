@@ -1,4 +1,5 @@
 "use strict";
+const inBrowser = document.documentElement.dataset.runtime === "browser";
 const $ = (id) => document.getElementById(id);
 const node = (tag, text = "", cls = "") => {
   const e = document.createElement(tag);
@@ -42,7 +43,9 @@ function error(msg) {
   $("error").textContent = msg || "";
 }
 async function get(url, asText = false) {
-  const r = await fetch(url);
+  const r = await fetch(
+    inBrowser ? "." + url + (asText ? ".csv" : ".json") : url,
+  );
   if (!r.ok) throw Error("Could not load " + url);
   return asText ? r.text() : r.json();
 }
@@ -522,21 +525,29 @@ async function run() {
   const control = new AbortController(),
     timeout = setTimeout(
       () => control.abort(),
-      mode === "offline" ? 35000 : 600000,
+      inBrowser ? 240000 : mode === "offline" ? 35000 : 600000,
     );
   try {
     const body = JSON.stringify({ csv, report: $("report").value, mode });
     if (new Blob([body]).size > 1500000)
       throw Error("The CSV and report exceed the 1.5 MB request limit.");
-    const r = await fetch("/audit", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body,
-      signal: control.signal,
-    });
-    const x = await r.json();
+    let x;
+    if (inBrowser) {
+      if (mode !== "offline") throw Error("V2 requires local Ollama.");
+      x = await window.browserAudit(body, control.signal, (msg) =>
+        busy(true, msg),
+      );
+    } else {
+      const r = await fetch("/audit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body,
+        signal: control.signal,
+      });
+      x = await r.json();
+      if (!r.ok) throw Error(x.error || "Unable to audit this dataset.");
+    }
     if (id !== seq) return;
-    if (!r.ok) throw Error(x.error || "Unable to audit this dataset.");
     last = x;
     const p = x.profile;
     $("summary").textContent =
@@ -621,11 +632,24 @@ function initLab() {
   $("mode").options[1].disabled = !health.semantic;
   $("privacy").textContent =
     "1.5 MB total · UTF-8 CSV. " +
-    (health.semantic
-      ? "Processed on this computer."
-      : "Sent to the server for processing in memory. Do not upload sensitive data.") +
+    (inBrowser
+      ? "Your CSV and report stay in this tab. Python downloads on first use."
+      : health.semantic
+        ? "Processed on this computer."
+        : "Sent to the server for processing in memory. Do not upload sensitive data.") +
     " Exports contain a data preview.";
   hint();
+  if (inBrowser) {
+    const link = node(
+      "a",
+      "Explore experimental V2 and local setup ↗",
+      "link",
+    );
+    link.href = "https://github.com/anyaa-v/veritas-ai-auditor/tree/main/v2";
+    link.rel = "noopener";
+    link.target = "_blank";
+    $("hint").append(document.createElement("br"), link);
+  }
   $("run").onclick = run;
   $("help").onclick = () => $("guide").showModal();
   $("sample").onchange = () => loadSample($("sample").value);

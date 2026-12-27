@@ -9,13 +9,17 @@ An analyst reports that half the rows are from the East, but cites a denominator
 
 ## Explore the application
 
+**[Open the live GitHub Pages site](https://anyaa-v.github.io/veritas-ai-auditor/)** · [Run a CSV audit](https://anyaa-v.github.io/veritas-ai-auditor/#lab) · [View archived results](https://anyaa-v.github.io/veritas-ai-auditor/#research)
+
+The public Audit Lab runs the original Python V1 engine on your device with Pyodide. Your CSV and report stay in the browser. Allow time for the first Python download. V2 remains an optional local research extension. [Build and verification instructions](pages/README.md) explain how the static release works.
+
 The opening investigation replays E009 case N01. A model reported 12,658 registered rentals. Counting seven daily records and summing 13,846 registered rentals both contradict the claim. Only the sum answers the question.
 
 - **Audit Lab** accepts CSV uploads and three ready-to-run samples. V1 is the default.
 - **Evidence Explorer** shows the original and reference operations side by side. For a new audit, it traces the chosen claim without inventing an independent reference.
 - **Research Laboratory** reads the frozen E001–E009 result files. Select a metric or focus a bar to inspect its context.
 
-[Evidence Explorer](screenshots/desktop-evidence.png) · [Mobile layout](screenshots/mobile-overview.png) · [Research comparisons](screenshots/desktop-research.png) · [Public server and Railway preparation](DEPLOYMENT.md)
+[Evidence Explorer](screenshots/desktop-evidence.png) · [Mobile layout](screenshots/mobile-overview.png) · [Research comparisons](screenshots/desktop-research.png) · [GitHub Pages deployment](pages/README.md)
 
 The Git tag `research-e001-e009` preserves the pre-redesign snapshot at dd5e327. The two engines and archived research outputs remain unchanged. The archive’s original browser tests now open the Audit Lab route and write UI captures outside the research figures directory.
 
