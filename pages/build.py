@@ -3,6 +3,9 @@
 import json, shutil, sys
 from pathlib import Path
 from runtime import runtime
+from check_metrics import check
+
+check()
 
 root = Path(__file__).resolve().parents[1]
 dest = Path(sys.argv[1]).resolve()
@@ -19,6 +22,7 @@ for name in [
     "pages/worker.js",
     "pages/browser.js",
     "web/ui.js",
+    "web/prism.js",
     "web/manrope.ttf",
     "web/news.ttf",
     "web/mark.svg",
@@ -55,6 +59,10 @@ html = (
     html.replace('<html lang="en">', '<html lang="en" data-runtime="browser">')
     .replace("Live verification", "Live verification · In your browser")
     .replace("V1 · Deterministic", "V1 · Live Python in browser")
+)
+html = (
+    html[: html.index('<div id="localMode"')]
+    + html[html.index('<p class="note" id="hint"') :]
 )
 html = html.replace(
     "<head>",

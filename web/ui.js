@@ -490,6 +490,136 @@ const samples = {
   rides:
     "Sum registered is 12658.\nCount registered is 7.\nSum registered is 13846.",
 };
+function updateBuilder() {
+  const op = $("op").value,
+    col = $("column").value,
+    filter = $("filter").value;
+  const rows = op === "Count rows";
+  $("measure").hidden = rows;
+  $("match").hidden = !filter;
+  $("condition").required = !!filter;
+  const expected = $("expected").value;
+  const value = $("condition").value.trim();
+  const safe =
+    !filter ||
+    (/^[\p{L}\p{N}_ .-]+$/u.test(value) &&
+      !/(?:\band\b|\bwhere\b|\bis\b|\bwas\b|\bequals\b|\.\s)/i.test(value));
+  const valid = (rows || col) && safe && /^-?\d+(\.\d+)?$/.test(expected);
+  $("syntax").value =
+    !rows && !col
+      ? "No compatible column. Use a numeric single-word header."
+      : filter && value && !safe
+        ? "Use a simple category name or number."
+        : op +
+          (rows ? "" : " " + col) +
+          (filter ? " where " + filter + "=" + (value || "…") : "") +
+          " is " +
+          (expected || "…");
+  $("construct").querySelector("button").disabled = !valid;
+}
+let fields = [];
+function refreshFields() {
+  const prev = $("column").value;
+  const supported = fields.filter(([k, dtype]) =>
+    $("op").value === "Count"
+      ? k.toLowerCase() !== "rows"
+      : $("op").value === "Missing" || !dtype || /int|float/i.test(dtype),
+  );
+  $("column").replaceChildren(...supported.map(([k]) => new Option(k, k)));
+  if (supported.some(([k]) => k === prev)) $("column").value = prev;
+  updateBuilder();
+}
+function loadFields(profile) {
+  const prev = $("filter").value;
+  fields = (
+    profile
+      ? Object.entries(profile.columns).map(([k, m]) => [k, m.dtype])
+      : csv
+          .split(/\r?\n/, 1)[0]
+          .split(",")
+          .map((k) => [k.replace(/^"|"$/g, ""), null])
+  ).filter(([k]) => /^\w+$/.test(k));
+  $("filter").replaceChildren(
+    new Option("All rows", ""),
+    ...fields.map(([k]) => new Option(k, k)),
+  );
+  if (fields.some(([k]) => k === prev)) $("filter").value = prev;
+  refreshFields();
+}
+function initBuilder() {
+  $("op").onchange = refreshFields;
+  $("construct").oninput = updateBuilder;
+  $("construct").onsubmit = (e) => {
+    e.preventDefault();
+    updateBuilder();
+    if ($("construct").querySelector("button").disabled) return;
+    const report = $("report"),
+      next = [report.value.trimEnd(), $("syntax").value]
+        .filter(Boolean)
+        .join("\n");
+    if (next.length > 5000) {
+      $("syntax").value = "Shorten the report before adding another claim.";
+      return;
+    }
+    report.value = next;
+    report.dispatchEvent(new Event("input"));
+    report.focus();
+    report.scrollTop = report.scrollHeight;
+    $("builder").open = false;
+  };
+  loadFields();
+}
+function resultSummary(a) {
+  const reasons = {
+    UNSUPPORTED:
+      "The dataset cannot establish this claim. No contrary value was proved.",
+    UNVERIFIABLE:
+      "The check could not be completed. Check the wording, units and available rows.",
+    VERIFIED: "The reconstructed value matches the claim.",
+    CONTRADICTED:
+      a.category === "Value mismatch"
+        ? "The computed value disagrees with the claim."
+        : "The declared method or related evidence conflicts with the calculation.",
+  };
+  const box = node("span", "", "values");
+  const percent = ["share", "change"].includes(a.operation);
+  for (const [name, value] of [
+    ["Claimed", a.expected],
+    ["Computed", a.actual],
+    ["Difference", a.delta],
+  ]) {
+    const col = node("span");
+    col.append(node("small", name));
+    const v =
+      typeof value === "string" &&
+      value.trim() !== "" &&
+      Number.isFinite(+value)
+        ? Number(value)
+        : value;
+    col.append(
+      (name === "Difference" && v > 0 ? "+" : "") +
+        fmt(v) +
+        (percent && typeof v === "number"
+          ? name === "Difference"
+            ? " pp"
+            : "%"
+          : ""),
+    );
+    box.append(col);
+  }
+  return [box, node("span", reasons[a.verdict], "explain")];
+}
+function phase(msg) {
+  $("runtime").hidden = false;
+  $("runtime").textContent = msg;
+}
+function failure(msg) {
+  busy(false, msg);
+  $("retry").hidden = false;
+  if (inBrowser) $("runtime").hidden = true;
+}
+let loadingFile = false;
+
 function selectClaim(i) {
   selected = i;
   chooseActive($("list"), $("list").children[i]);
@@ -507,15 +637,19 @@ function invalidate() {
 function busy(value, message) {
   $("status").textContent = message;
   $("status").classList.toggle("busy", value);
-  for (const k of ["mode", "report", "file", "sample", "run"])
-    $(k).disabled = value;
+  $("retry").hidden = true;
+  $("run").disabled = value;
+  if (!inBrowser)
+    for (const k of ["mode", "report", "file", "sample"])
+      if ($(k)) $(k).disabled = value;
   $("run").firstChild.nodeValue = value ? "Auditing… " : "Run audit ";
 }
 async function run() {
+  if (loadingFile) return;
   const id = ++seq;
   invalidate();
   error("");
-  const mode = $("mode").value;
+  const mode = $("mode")?.value || "offline";
   busy(
     true,
     mode === "offline"
@@ -534,9 +668,12 @@ async function run() {
     let x;
     if (inBrowser) {
       if (mode !== "offline") throw Error("V2 requires local Ollama.");
-      x = await window.browserAudit(body, control.signal, (msg) =>
-        busy(true, msg),
-      );
+      busy(true, "Preparing your audit… You can keep editing.");
+      x = await window.browserAudit(body, id, phase, () => {
+        if (id !== seq) return false;
+        busy(true, "Checking your data…");
+        return true;
+      });
     } else {
       const r = await fetch("/audit", {
         method: "POST",
@@ -550,6 +687,7 @@ async function run() {
     if (id !== seq) return;
     last = x;
     const p = x.profile;
+    loadFields(p);
     $("summary").textContent =
       fmt(p.rows) +
       " rows · " +
@@ -563,8 +701,14 @@ async function run() {
     );
     const counts = {};
     x.claims.forEach((a, i) => {
-      const b = button(a.text, () => selectClaim(i));
+      const b = button("", () => {
+        selectClaim(i);
+        $("inline").scrollIntoView({ block: "nearest" });
+      });
+      b.append(node("span", a.text));
       b.append(node("span", a.verdict, "tag " + a.verdict));
+      b.classList.add("claimRow");
+      b.append(...resultSummary(a));
       $("list").append(b);
       counts[a.severity] = (counts[a.severity] || 0) + 1;
     });
@@ -595,41 +739,56 @@ async function run() {
     if (current === "evidence") explore();
   } catch (e) {
     if (id === seq)
-      busy(
-        false,
+      failure(
         e.name === "AbortError" ? "Timed out. Try a smaller batch." : e.message,
       );
   } finally {
     clearTimeout(timeout);
   }
 }
+let datasetRequest = 0;
 async function loadSample(k) {
-  const id = ++seq;
+  const token = ++datasetRequest;
+  ++seq;
+  loadingFile = true;
   busy(true, "Loading dataset…");
   invalidate();
   $("file").value = "";
   $("sample").querySelector('[value="upload"]')?.remove();
   $("sample").value = k;
+  $("report").value = samples[k];
+  csv = "";
+  loadFields();
   try {
     const data = await get("/" + k, true);
-    if (seq !== id) return;
+    if (token !== datasetRequest) return;
     csv = data;
-    $("report").value = samples[k];
+    loadingFile = false;
+    loadFields();
     await run();
   } catch (e) {
-    if (id === seq) busy(false, e.message);
+    if (token === datasetRequest) {
+      loadingFile = false;
+      failure("Dataset unavailable. Reconnect or choose a CSV.");
+    }
   }
 }
 function hint() {
-  $("hint").textContent =
-    $("mode").value === "semantic"
-      ? "One statement per line. Local Ollama receives the text, schema and sample categories. Check the interpretation."
-      : health.semantic
-        ? "V1 uses controlled English. V2 requires local Ollama."
-        : "V2 is available only in the local app with Ollama.";
+  const semantic = $("mode")?.value === "semantic";
+  $("hint").textContent = semantic
+    ? "Qwen receives your claim, schema and category examples locally. Check every interpretation."
+    : "";
+  $("builder").hidden = semantic;
+  $("formatNote").hidden = semantic;
 }
 function initLab() {
-  $("mode").options[1].disabled = !health.semantic;
+  initBuilder();
+  if ($("localMode")) $("localMode").hidden = !health.semantic;
+  $("retry").onclick = () => {
+    if (csv) run();
+    else if ($("sample").value === "upload") $("file").click();
+    else loadSample($("sample").value);
+  };
   $("privacy").textContent =
     "1.5 MB total · UTF-8 CSV. " +
     (inBrowser
@@ -639,23 +798,22 @@ function initLab() {
         : "Sent to the server for processing in memory. Do not upload sensitive data.") +
     " Exports contain a data preview.";
   hint();
-  if (inBrowser) {
-    const link = node(
-      "a",
-      "Explore experimental V2 and local setup ↗",
-      "link",
-    );
-    link.href = "https://github.com/anyaa-v/veritas-ai-auditor/tree/main/v2";
-    link.rel = "noopener";
-    link.target = "_blank";
-    $("hint").append(document.createElement("br"), link);
-  }
-  $("run").onclick = run;
+  $("run").onclick = () => {
+    run();
+    if (matchMedia("(max-width:760px)").matches)
+      document.querySelector(".outputs").scrollIntoView({ block: "start" });
+  };
   $("help").onclick = () => $("guide").showModal();
   $("sample").onchange = () => loadSample($("sample").value);
+  $("file").onclick = () => {
+    $("file").value = "";
+  };
   $("file").onchange = async () => {
     const f = $("file").files[0];
     if (!f) return;
+    const token = ++datasetRequest;
+    ++seq;
+    loadingFile = true;
     invalidate();
     busy(true, "Checking CSV…");
     $("report").value = "";
@@ -665,15 +823,24 @@ function initLab() {
     $("sample").value = "upload";
     try {
       if (f.size > 1500000) throw Error("Choose a CSV under 1.5 MB.");
-      csv = new TextDecoder("utf-8", { fatal: true }).decode(
+      const decoded = new TextDecoder("utf-8", { fatal: true }).decode(
         await f.arrayBuffer(),
       );
+      if (token !== datasetRequest) return;
+      csv = decoded;
+      loadingFile = false;
+      loadFields();
       await run();
     } catch (e) {
-      busy(false, e.message);
+      if (token === datasetRequest) {
+        loadingFile = false;
+        failure(e.message);
+      }
     }
   };
   function stale() {
+    ++seq;
+    if (!loadingFile) busy(false, "");
     last = null;
     selected = -1;
     $("save").disabled = true;
@@ -683,10 +850,11 @@ function initLab() {
     $("status").textContent = "Run the audit to refresh results.";
   }
   $("report").oninput = stale;
-  $("mode").onchange = () => {
-    hint();
-    stale();
-  };
+  if ($("mode"))
+    $("mode").onchange = () => {
+      hint();
+      stale();
+    };
   $("save").onclick = () => {
     if (!last) return;
     const a = node("a");
@@ -742,7 +910,7 @@ const experiments = [
   [
     "Natural reports",
     "16 claims · Four additional Qwen reports. Only two claims were correct.",
-    "V2 issued nine contradictions and seven abstentions. Five decisions had correct evidence. It never verified a claim, so zero false verifications does not establish reliability.",
+    "V2 issued nine correct contradictions and seven abstentions. Only five of those nine decisions had correct evidence. It never verified a claim, so zero false verifications does not establish reliability.",
   ],
 ];
 const names = {
@@ -847,6 +1015,25 @@ function plot() {
     sentence(experiments[i][2]),
   );
 }
+function sourceLink(i) {
+  const sources = [
+    ["Synthetic tables · Seeds 713–717", "data"],
+    ["UCI Online Retail · Monthly aggregates", "expansion"],
+    ["UCI Bike Sharing · Daily records", "expansion"],
+    ["UCI Bike Sharing · Paired wording variants", "expansion"],
+    ["UCI Retail & Bike Sharing · Qwen3 8B", "expansion"],
+    ["TableBench · Selected questions", "expansion"],
+    ["Synthetic lab & farm tables · Gold plans", "v2"],
+    ["Synthetic lab & farm tables · Paired methods", "v2"],
+    ["UCI Retail & Bike Sharing · Seven-row windows", "v2"],
+  ];
+  const [label, path] = sources[i];
+  const a = node("a", label + " ↗", "link");
+  a.href = "https://github.com/anyaa-v/veritas-ai-auditor/tree/dd5e327/" + path;
+  a.target = "_blank";
+  a.rel = "noopener";
+  return a;
+}
 function selectExperiment(i) {
   exp = "E00" + (i + 1);
   $("mobileexp").value = i;
@@ -865,6 +1052,7 @@ function selectExperiment(i) {
     ),
     node("h3", experiments[i][0]),
     sentence(experiments[i][1]),
+    sourceLink(i),
   );
   $("metricbar").hidden = i === 6;
   const metric = $("metric"),
@@ -919,7 +1107,14 @@ function route() {
     auto = !reduced.matches;
     showStep(0);
   }
-  if (current === "lab" && !csv && !$("run").disabled) loadSample("sample");
+  if (
+    current === "lab" &&
+    !csv &&
+    !loadingFile &&
+    !$("run").disabled &&
+    $("sample").value !== "upload"
+  )
+    loadSample("sample");
   else if (current === "lab" && last?.claims[selected]) selectClaim(selected);
   if (current === "evidence") explore();
   if (current === "research") selectExperiment(+exp.slice(1) - 1);
@@ -943,6 +1138,10 @@ async function init() {
     rides = raw;
     metrics = { ...expanded, ...v2, E001: original };
     health = config;
+    document.querySelector(".skip").onclick = (e) => {
+      e.preventDefault();
+      $("main").focus();
+    };
     opening();
     initStory();
     initLab();
