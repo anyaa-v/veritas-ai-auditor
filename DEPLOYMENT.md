@@ -1,5 +1,7 @@
 # Serving VERITAS
 
+**[The live site](https://anyaa-v.github.io/veritas-ai-auditor/) runs on GitHub Pages.** See the [static release guide](pages/README.md). The server configuration below is an unused alternative and is not required by the public application.
+
 ## Local use
 
 Run `python3 app.py` from the repository after installing requirements.txt. The loopback server uses port 18473 unless VERITAS_PORT is set. The default V1 mode needs no account, inference server or network after installation. Local V2 needs Ollama with qwen3:8b. The demo server is for one local user. A slow semantic request may block subsequent requests until inference finishes.
