@@ -1,44 +1,296 @@
-<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>VERITAS • Evidence audit</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#f3f5f6;color:#172e37;font:15px/1.5 system-ui}header{background:#102f39;color:white;padding:19px 5%;display:flex;align-items:center;gap:18px}b.logo{letter-spacing:4px;font-size:21px}header span{color:#a5dbd0}main{max-width:1320px;margin:auto;padding:28px 4%}h1{font-size:34px;letter-spacing:-1px;margin:0 0 20px}section,details.panel{background:white;border:1px solid #dce4e6;border-radius:14px;padding:22px;min-width:0}article{display:grid;grid-template-columns:34% 1fr;gap:20px}h2{font-size:18px;margin:0 0 14px}button,select{border:1px solid #cad8da;background:white;border-radius:8px;padding:10px;color:inherit;cursor:pointer;font-weight:600}button:hover,button.active{background:#e3f6f1}textarea,input,select{width:100%;margin:8px 0 14px}textarea,pre{font:13px/1.65 monospace;background:#f7f9fa;padding:12px;border:1px solid #dde4e6;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere}textarea{height:200px}pre{max-height:260px;overflow:auto}#run{background:#087769;color:white;width:100%;padding:14px}summary,label{cursor:pointer;font-weight:600}details{margin:14px 0}#status{margin-left:auto}small{color:#536b77}#list button{display:flex;justify-content:space-between;gap:10px;text-align:left;width:100%;margin:6px 0;overflow-wrap:anywhere}i{font:700 11px system-ui;color:#087769;background:#def4eb;padding:4px 8px;border-radius:5px;height:fit-content}.CONTRADICTED{background:#ffe5df;color:#ab381c}.UNSUPPORTED,.UNVERIFIABLE{color:#825811;background:#fff1ce}#graph{display:flex;gap:5px;align-items:center;flex-wrap:wrap}#graph button{font-size:12px}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:7px;border-bottom:1px solid #dde4e6}#data{overflow:auto}#save{float:right}progress{width:100%;accent-color:#087769}@media(max-width:800px){article{display:block}section{margin-bottom:14px}header span{display:none}}
-</style>
-<header><b class=logo>VERITAS</b><span>Evidence-Grounded AI Auditor</span><strong id=status>Offline</strong></header>
-<main><h1>Audit workspace</h1><article><section><h2>Investigation</h2><select id=sample><option value=sample>Orders · scope and missing values</option><option value=second>Visits · trends and chart checks</option></select><label>Use your own CSV<input type=file accept=.csv id=file></label><details><summary id=summary>Dataset profile</summary><div id=data></div><pre id=schema></pre></details>
-<label>Verification mode<select id=mode><option value=offline>Offline · VERITAS V1</option><option value=semantic>Semantic · V2 with local Qwen3</option></select></label>
-<small id=hint hidden>One statement per line, including compound claims. Local Ollama receives the text, column types and sample categories. Calculations stay in VERITAS.</small>
-<label>Analytical report<textarea id=report></textarea></label><button id=run>Run audit →</button><progress id=progress value=0></progress>
-<details><summary>Supported phrasing</summary>Use one statement per line. Replace names with single-word headers. Examples use the sample schema.<pre>Count rows is 24
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>VERITAS — Evidence-Grounded AI Auditor</title>
+    <meta
+      name="description"
+      content="Trace an AI claim to its source data, inspect the calculation and compare nine research experiments."
+    />
+    <link rel="icon" href="/mark.svg" />
+    <link
+      rel="preload"
+      href="/manrope.ttf"
+      as="font"
+      type="font/ttf"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/news.ttf"
+      as="font"
+      type="font/ttf"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="/ui.js"></script>
+  </head>
+  <body>
+    <svg aria-hidden="true" class="sprites" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <symbol id="arrow" viewBox="0 0 24 24">
+          <path d="M3 12h17m-7-7 7 7-7 7" />
+        </symbol>
+        <symbol id="labicon" viewBox="0 0 24 24">
+          <path d="M8 3h8m-6 0v7L4 19q-1 2 1 2h14q2 0 1-2l-6-9V3M7 15h10" />
+        </symbol>
+        <symbol id="db" viewBox="0 0 24 24">
+          <ellipse cx="12" cy="5" rx="8" ry="3" />
+          <path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0" />
+        </symbol>
+        <symbol id="trace" viewBox="0 0 24 24">
+          <circle cx="5" cy="12" r="3" />
+          <circle cx="19" cy="5" r="3" />
+          <circle cx="19" cy="19" r="3" />
+          <path d="M8 12h2q2 0 2-3t4-4m-6 7q2 0 2 3t4 4" />
+        </symbol>
+        <symbol id="down" viewBox="0 0 24 24">
+          <path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5" />
+        </symbol>
+        <symbol id="bars" viewBox="0 0 24 24">
+          <path d="M3 3v18h18M7 16v-5m6 5V4m6 12V7" />
+        </symbol>
+        <symbol id="fileicon" viewBox="0 0 24 24">
+          <path d="M5 3h9l5 5v13H5zM14 3v6h5M9 13h6m-6 4h4" />
+        </symbol>
+        <symbol id="check" viewBox="0 0 24 24">
+          <path d="m4 12 5 5L20 6" />
+        </symbol>
+        <symbol id="pulse" viewBox="0 0 24 24">
+          <path d="M1 12h6l3-9 4 18 3-9h6" />
+        </symbol>
+      </defs>
+    </svg>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="wrap top">
+        <a class="brand" href="#overview"
+          ><img src="/mark.svg" alt="" />VERITAS</a
+        >
+        <nav aria-label="Main">
+          <a href="#overview">Overview</a><a href="#lab">Audit Lab</a
+          ><a href="#evidence">Evidence Explorer</a
+          ><a href="#research">Research</a>
+        </nav>
+        <a
+          class="github"
+          href="https://github.com/anyaa-v/veritas-ai-auditor"
+          target="_blank"
+          rel="noopener"
+          ><svg viewBox="0 0 24 24" aria-hidden="true" class="git">
+            <path
+              fill="currentColor"
+              stroke="none"
+              d="M12 .7a11.6 11.6 0 0 0-3.7 22.6c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.7-1.4-1.7-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.2-3.2 0 0 1-.3 3.3 1.2a11 11 0 0 1 6 0C17.5 4.7 18.5 5 18.5 5c.7 1.7.3 2.9.2 3.2.8.8 1.3 1.9 1.3 3.2 0 4.5-2.8 5.5-5.4 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.6 11.6 0 0 0 12 .7Z"
+            /></svg
+          >GitHub <span>↗</span></a
+        >
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <section id="overview" class="page">
+        <div class="hero">
+          <div class="optics" aria-hidden="true">
+            <img src="/prism.png" alt="" /><svg viewBox="0 0 1536 1024">
+              <path d="M0 450 495 475 947 435 1536 305" />
+              <path d="M495 475 945 435 1536 548" />
+              <circle cx="495" cy="475" r="6" />
+              <circle cx="945" cy="435" r="5" />
+            </svg>
+          </div>
+          <div class="wrap copy">
+            <div class="kicker">
+              <span class="dot"></span> Evidence-grounded AI auditor
+            </div>
+            <h1>Correct answer.<br /><em>Wrong evidence.</em></h1>
+            <p>
+              Trace AI-generated claims back to the data. Reconstruct the
+              calculation and see whether the evidence holds up.
+            </p>
+            <div class="actions">
+              <a href="#lab" class="primary"
+                >Open Audit Lab <svg><use href="#arrow" /></svg></a
+              ><a href="#investigation" class="secondary"
+                ><span class="play">▶</span> Watch investigation</a
+              >
+            </div>
+          </div>
+        </div>
+        <div class="wrap casewrap">
+          <div class="casebar">
+            <div class="caseheading">
+              <span class="mono"
+                ><svg><use href="#pulse" /></svg> Archived investigation</span
+              ><span class="muted mono">E009 &nbsp; / &nbsp; N01</span>
+            </div>
+            <div class="story" id="story">
+              <div>
+                <small>AI claim</small><strong id="openingClaim">…</strong>
+              </div>
+              <span class="wire"></span>
+              <div>
+                <small>Auditor’s calculation</small
+                ><strong id="openingCount">…</strong>
+              </div>
+              <span class="wire"></span>
+              <div>
+                <small>Reconstructed total</small
+                ><strong id="openingSum">…</strong>
+              </div>
+              <a
+                href="#investigation"
+                class="openCase"
+                aria-label="Open archived investigation"
+                ><svg><use href="#arrow" /></svg
+              ></a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section hidden id="investigation" class="page wrap inner">
+        <div class="kicker">
+          E009 &nbsp; / &nbsp; N01 &nbsp; · &nbsp; Qwen3 8B
+        </div>
+        <h2>Inside the <em>calculation.</em></h2>
+        <div class="invest">
+          <div>
+            <div class="steps" id="steps"></div>
+            <button id="auto" class="subtle"></button>
+          </div>
+          <div class="stage" id="stage"></div>
+        </div>
+        <div class="row">
+          <button id="back">← Previous</button
+          ><button class="primary" id="next">Next step →</button>
+        </div>
+      </section>
+      <section hidden id="lab" class="page wrap inner">
+        <div class="kicker">
+          <svg><use href="#labicon" /></svg> Live verification
+        </div>
+        <h2>Audit <em>Lab.</em></h2>
+        <div class="labgrid">
+          <div class="inputs">
+            <div class="row">
+              <label for="sample">Dataset</label
+              ><label class="upload" for="file"
+                >↑ Upload CSV<input
+                  id="file"
+                  type="file"
+                  accept=".csv,text/csv"
+              /></label>
+            </div>
+            <select id="sample">
+              <option value="sample">Orders · missing values</option>
+              <option value="second">Visits · trends and charts</option>
+              <option value="rides">Bike rentals · archived calculation</option>
+            </select>
+            <details>
+              <summary id="summary">Preview data</summary>
+              <div class="scroll" id="data"></div>
+              <pre id="schema"></pre>
+            </details>
+            <label for="mode">Verification mode</label
+            ><select id="mode">
+              <option value="offline">V1 · Deterministic</option>
+              <option value="semantic">V2 · Experimental · local Qwen3</option>
+            </select>
+            <p class="note" id="hint"></p>
+            <div class="row">
+              <label for="report">Analytical report</label
+              ><button id="help" class="link">Syntax guide</button>
+            </div>
+            <textarea
+              id="report"
+              maxlength="5000"
+              rows="7"
+              placeholder="Enter one claim per line"
+            ></textarea>
+            <button class="primary wide" id="run">
+              Run audit <svg><use href="#arrow" /></svg>
+            </button>
+            <p class="note" id="privacy"></p>
+          </div>
+          <div class="outputs">
+            <div class="row">
+              <h3>Claim review</h3>
+              <button id="save" disabled>
+                <svg><use href="#down" /></svg> Export JSON
+              </button>
+            </div>
+            <div id="status" role="status"></div>
+            <div id="stats"></div>
+            <div id="list"></div>
+            <div id="inline"></div>
+            <a href="#evidence" id="expand" class="link"
+              >Open Evidence Explorer ↗</a
+            >
+          </div>
+        </div>
+      </section>
+      <section hidden id="evidence" class="page wrap inner">
+        <div class="kicker">
+          <svg><use href="#trace" /></svg> Computation trace
+        </div>
+        <h2>Evidence <em>Explorer.</em></h2>
+        <div class="row choose">
+          <label for="source">Investigation</label
+          ><select id="source"></select>
+        </div>
+        <div id="explorer"></div>
+      </section>
+      <section hidden id="research" class="page wrap inner">
+        <div class="kicker">
+          <svg><use href="#bars" /></svg> Experimental archive &nbsp; / &nbsp;
+          01–09
+        </div>
+        <h2>Research <em>Laboratory.</em></h2>
+        <div class="researchgrid">
+          <select aria-label="Select experiment" id="mobileexp"></select>
+          <div id="experiments" aria-label="Experiments"></div>
+          <div class="chartarea">
+            <div id="context"></div>
+            <div id="metricbar">
+              <label for="metric">Compare by</label
+              ><select id="metric"></select>
+            </div>
+            <div id="chart"></div>
+            <div id="finding"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <div role="alert" id="error" hidden></div>
+    <footer class="wrap">
+      <span>VERITAS &nbsp; / &nbsp; Sichuan University</span
+      ><a
+        href="https://github.com/anyaa-v/veritas-ai-auditor/tree/dd5e327"
+        target="_blank"
+        rel="noopener"
+        >Research archive ↗</a
+      >
+    </footer>
+    <dialog id="guide">
+      <form method="dialog"><button aria-label="Close">×</button></form>
+      <h3>Writing claims</h3>
+      <p>
+        V1 accepts controlled English with single-word column names. Use one
+        claim per line. Try these with Orders.
+      </p>
+      <pre>
 Mean units where region=East is 45
 Share region=West is 50%
+Missing cost is 4
 Top units by region is East
-Correlation units cost is 0.3
-Ratio units cost is 2
 Change units by year is 5%
-Mean units is 40 | used: sum units
-Sum units is 800 | chart: 900</pre></details></section>
-<section><button id=save>Export JSON ↓</button><h2>Claim review</h2><small id=stats></small><div id=list></div><hr style="border:1px solid #edf1f2;margin:20px 0"><h2 id=result></h2><div id=reason></div><p><small>SELECT AN EVIDENCE NODE</small></p><div id=graph></div><pre id=detail></pre></section></article>
-<details class=panel open><summary>Held-out experiments · 81 controlled cases</summary><div style="overflow:auto"><table id=metrics></table></div><small>Coverage counts verified and contradicted decisions. Local model timing is amortized per batch.</small></details></main>
-<script>
-const $=id=>document.getElementById(id), el=(tag,v)=>{let n=document.createElement(tag);n.textContent=v;return n}
-let csv,last;
-function table(node,rows){node.replaceChildren();rows.forEach((r,i)=>{let tr=el('tr','');r.forEach(v=>tr.append(el(i?'td':'th',v)));node.append(tr)})}
-function show(a,b){
-document.querySelectorAll('#list button').forEach(x=>x.classList.toggle('active',x===b))
-$('result').textContent='Reported '+(a.expected??'—')+'   →   Reconstructed '+(a.actual??'—')
-$('reason').textContent=a.category+' · '+a.severity+' severity'+(a.delta==null?'':' · Δ '+Number(a.delta.toFixed(5)))
-$('graph').replaceChildren()
-for(let [k,v] of Object.entries({CSV:a.source,...(a.semantic?{Interpretation:a.semantic}:{}),Subset:{filters:a.filters,zeroBasedRows:a.rows},Operation:[a.operation,a.variables,a.steps],Result:[a.actual,a.delta],Claim:[a.text,a.dependencies],Verdict:[a.verdict,a.category]})){
-let n=el('button',k);n.onclick=()=>{$('detail').textContent=JSON.stringify(v,null,2);[...$('graph').children].forEach(x=>x.classList.toggle('active',x===n))};if(k!='CSV')$('graph').append('→');$('graph').append(n);if(k=='Subset')n.click()}}
-async function run(){
-$('run').disabled=true;$('progress').removeAttribute('value');$('status').textContent=$('mode').value=='semantic'?'Interpreting locally…':'Reconstructing…';last=null;for(let k of ['list','graph','detail','reason','stats','result','schema','data','summary'])$(k).replaceChildren()
-try{let x=await(await fetch('/audit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({csv,mode:$('mode').value,report:$('report').value})})).json();if(x.error)throw Error(x.error)
-last=x;let p=x.profile;$('summary').textContent=p.rows+' rows · '+Object.keys(p.columns).length+' columns · Preview';table($('data'),[Object.keys(p.columns),...p.preview]);$('schema').textContent=JSON.stringify({...p,preview:undefined},null,2)
-let counts={};for(let a of x.claims){let b=el('button',a.text);let i=el('i',a.verdict);i.className=a.verdict;b.append(i);b.onclick=()=>show(a,b);$('list').append(b);counts[a.category+' ('+a.severity+')']=(counts[a.category+' ('+a.severity+')']||0)+1}
-$('stats').textContent=Object.entries(counts).map(([k,v])=>v+' '+k).join(' · ');$('list').firstChild?.click();$('status').textContent=x.claims.length+' claims reviewed'+(x.mode=='semantic'?' · V2':'')
-}catch(e){$('status').textContent=e.message}finally{$('run').disabled=false;$('progress').value=1}}
-$('sample').onchange=async()=>{let k=$('sample').value;$('file').value='';csv=await(await fetch('/'+k)).text();$('report').value=k=='sample'?'Count rows is 24.\nShare region=East is 50%.\nMissing cost is 0.\nCost causes units.\nSales look healthy.':'Trend units by year is up.\nCount rows is 26 | chart: 30.\nMedian units is 50.';run()}
-$('file').onchange=async()=>{csv=await $('file').files[0].text();$('report').value='';run()}
-$('mode').onchange=()=>{$('hint').hidden=$('mode').value!='semantic';$('status').textContent='Run audit to apply mode'}
-$('run').onclick=run;$('save').onclick=()=>{if(!last)return;let a=el('a','');a.href=URL.createObjectURL(new Blob([JSON.stringify(last,null,2)]));a.download='audit.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
-$('sample').onchange();fetch('/metrics').then(r=>r.json()).then(m=>table($('metrics'),[['Method','Macro F1','Accuracy','Coverage','Selective accuracy','ms'],...Object.entries(m).map(([k,x])=>[k,...['macro','accuracy','coverage','selective','ms'].map(j=>x[j].toFixed(3))])]))
-</script>
+Correlation units cost is 0.3
+Sum units is 800 | chart: 900</pre
+      >
+      <p>
+        V2 accepts natural sentences locally. Check the Interpretation node
+        before relying on a result.
+      </p>
+    </dialog>
+  </body>
+</html>
