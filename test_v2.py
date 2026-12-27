@@ -15,6 +15,10 @@ class CompilerTests(unittest.TestCase):
         self.assertEqual((a['rows'],a['verdict']),([0,2],V))
         self.assertEqual(a['semantic']['canonical'],'sum weight_kg where zone=North is 16')
         self.assertEqual(a['semantic']['source'],self.d.attrs['source'])
+    def test_accidental_count(self):
+        a=self.runone('The dataset contains 3 rows',op='count',field='zone',expected='3',unit='number')
+        self.assertEqual(a['verdict'],U)
+        self.assertIsNone(a['actual'])
     def test_unit(self):
         self.assertEqual(self.runone('Total weight is 25 litres',unit='l')['verdict'],U)
     def test_den(self):
