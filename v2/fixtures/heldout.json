@@ -1,0 +1,540 @@
+[
+  {
+    "id": "g01",
+    "dataset": "lab",
+    "group": "delay",
+    "text": "At Delta, the average delay came to 17.33 minutes.",
+    "plans": [
+      [
+        "mean",
+        "delay_min",
+        "",
+        "site=Delta",
+        "17.33",
+        "min",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "g02",
+    "dataset": "lab",
+    "group": "delay",
+    "text": "Ridge had a mean waiting time of 28 minutes.",
+    "plans": [
+      [
+        "mean",
+        "delay_min",
+        "",
+        "site=Ridge",
+        "28",
+        "min",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "g03",
+    "dataset": "lab",
+    "group": "volume",
+    "text": "Across batches numbered 3 or higher, 209 tests were performed in total.",
+    "plans": [
+      [
+        "sum",
+        "tests",
+        "",
+        "batch>=3",
+        "209",
+        "number",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "g04",
+    "dataset": "lab",
+    "group": "volume",
+    "text": "Before batch 3 the combined test count reached 200.",
+    "plans": [
+      [
+        "sum",
+        "tests",
+        "",
+        "batch<3",
+        "200",
+        "number",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "g05",
+    "dataset": "lab",
+    "group": "missing",
+    "text": "One Delta record lacks a delay measurement.",
+    "plans": [
+      [
+        "missing",
+        "delay_min",
+        "",
+        "site=Delta",
+        "1",
+        "number",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "g06",
+    "dataset": "lab",
+    "group": "missing",
+    "text": "There were two blank entries in the delay column.",
+    "plans": [
+      [
+        "missing",
+        "delay_min",
+        "",
+        "",
+        "2",
+        "number",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "g07",
+    "dataset": "lab",
+    "group": "share",
+    "text": "Of the 8 records, 62.5% had pass status.",
+    "plans": [
+      [
+        "share",
+        "status",
+        "pass",
+        "",
+        "62.5",
+        "percent",
+        "8"
+      ]
+    ]
+  },
+  {
+    "id": "g08",
+    "dataset": "lab",
+    "group": "share",
+    "text": "Failures made up 37.5% of all records, using 7 as the denominator.",
+    "plans": [
+      [
+        "share",
+        "status",
+        "fail",
+        "",
+        "37.5",
+        "percent",
+        "7"
+      ]
+    ]
+  },
+  {
+    "id": "g09",
+    "dataset": "lab",
+    "group": "conditional",
+    "text": "Half of the Ridge records were marked fail.",
+    "plans": [
+      [
+        "share",
+        "status",
+        "fail",
+        "site=Ridge",
+        "50",
+        "percent",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "g10",
+    "dataset": "lab",
+    "group": "conditional",
+    "text": "Among Delta records, the pass rate was 50%.",
+    "plans": [
+      [
+        "share",
+        "status",
+        "pass",
+        "site=Delta",
+        "50",
+        "percent",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "g11",
+    "dataset": "lab",
+    "group": "rank",
+    "text": "Ridge led the sites in average errors.",
+    "plans": [
+      [
+        "top",
+        "errors",
+        "site",
+        "",
+        "Ridge",
+        "number",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "g12",
+    "dataset": "lab",
+    "group": "rank",
+    "text": "Delta recorded the highest mean number of tests per site.",
+    "plans": [
+      [
+        "top",
+        "tests",
+        "site",
+        "",
+        "Delta",
+        "number",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "g13",
+    "dataset": "lab",
+    "group": "compound",
+    "text": "At Delta the tests totaled 192 and the errors totaled 9.",
+    "plans": [
+      [
+        "sum",
+        "tests",
+        "",
+        "site=Delta",
+        "192",
+        "number",
+        ""
+      ],
+      [
+        "sum",
+        "errors",
+        "",
+        "site=Delta",
+        "9",
+        "number",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "g14",
+    "dataset": "lab",
+    "group": "compound",
+    "text": "For Ridge, average errors were 6.5 and total tests were 220.",
+    "plans": [
+      [
+        "mean",
+        "errors",
+        "",
+        "site=Ridge",
+        "6.5",
+        "number",
+        ""
+      ],
+      [
+        "sum",
+        "tests",
+        "",
+        "site=Ridge",
+        "220",
+        "number",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "g15",
+    "dataset": "lab",
+    "group": "ambiguous",
+    "text": "The normal delay was 24 minutes.",
+    "plans": [
+      [
+        "ambiguous"
+      ]
+    ]
+  },
+  {
+    "id": "g16",
+    "dataset": "lab",
+    "group": "ambiguous",
+    "text": "The number was 30 for batch 1.",
+    "plans": [
+      [
+        "ambiguous"
+      ]
+    ]
+  },
+  {
+    "id": "g17",
+    "dataset": "lab",
+    "group": "inference",
+    "text": "Longer delays caused more errors.",
+    "plans": [
+      [
+        "unsupported"
+      ]
+    ]
+  },
+  {
+    "id": "g18",
+    "dataset": "lab",
+    "group": "inference",
+    "text": "The average staff salary was 900 dollars.",
+    "plans": [
+      [
+        "unsupported"
+      ]
+    ]
+  },
+  {
+    "id": "g19",
+    "dataset": "farm",
+    "group": "middle",
+    "text": "For rye the median harvest weighed 18.5 kg.",
+    "plans": [
+      [
+        "median",
+        "harvest_kg",
+        "",
+        "crop=rye",
+        "18.5",
+        "kg",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "g20",
+    "dataset": "farm",
+    "group": "middle",
+    "text": "The 50th percentile of water use for oats was 170 litres.",
+    "plans": [
+      [
+        "median",
+        "water_l",
+        "",
+        "crop=oats",
+        "170",
+        "l",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "g21",
+    "dataset": "farm",
+    "group": "unit",
+    "text": "The entire harvest amounted to 174 litres.",
+    "plans": [
+      [
+        "sum",
+        "harvest_kg",
+        "",
+        "",
+        "174",
+        "l",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "g22",
+    "dataset": "farm",
+    "group": "unit",
+    "text": "Water use averaged 150 kilograms.",
+    "plans": [
+      [
+        "mean",
+        "water_l",
+        "",
+        "",
+        "150",
+        "kg",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "g23",
+    "dataset": "farm",
+    "group": "relationship",
+    "text": "The Pearson coefficient linking water use and harvest was 0.90.",
+    "plans": [
+      [
+        "correlation",
+        "water_l",
+        "harvest_kg",
+        "",
+        "0.90",
+        "number",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "g24",
+    "dataset": "farm",
+    "group": "relationship",
+    "text": "Harvest and water use had a Pearson correlation of 0.50.",
+    "plans": [
+      [
+        "correlation",
+        "harvest_kg",
+        "water_l",
+        "",
+        "0.50",
+        "number",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "g25",
+    "dataset": "farm",
+    "group": "plot",
+    "text": "Plot A used 390 litres of water altogether.",
+    "plans": [
+      [
+        "sum",
+        "water_l",
+        "",
+        "plot=A",
+        "390",
+        "l",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "g26",
+    "dataset": "farm",
+    "group": "plot",
+    "text": "The cumulative harvest from plot B was 70 kg.",
+    "plans": [
+      [
+        "sum",
+        "harvest_kg",
+        "",
+        "plot=B",
+        "70",
+        "kg",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "g27",
+    "dataset": "farm",
+    "group": "threshold",
+    "text": "There were 3 observations with water use above 160 litres.",
+    "plans": [
+      [
+        "count",
+        "rows",
+        "",
+        "water_l>160",
+        "3",
+        "number",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "g28",
+    "dataset": "farm",
+    "group": "threshold",
+    "text": "Four entries had harvests of at least 22 kg.",
+    "plans": [
+      [
+        "count",
+        "rows",
+        "",
+        "harvest_kg>=22",
+        "4",
+        "number",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "g29",
+    "dataset": "farm",
+    "group": "time",
+    "text": "Average harvest rose from the first week to the last.",
+    "plans": [
+      [
+        "trend",
+        "harvest_kg",
+        "week",
+        "",
+        "up",
+        "number",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "g30",
+    "dataset": "farm",
+    "group": "time",
+    "text": "Mean weekly water consumption decreased between the earliest and latest weeks.",
+    "plans": [
+      [
+        "trend",
+        "water_l",
+        "week",
+        "",
+        "down",
+        "number",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "g31",
+    "dataset": "farm",
+    "group": "direct",
+    "text": "Sum water_l where crop=rye is 550.",
+    "plans": [
+      [
+        "sum",
+        "water_l",
+        "",
+        "crop=rye",
+        "550",
+        "l",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "g32",
+    "dataset": "farm",
+    "group": "direct",
+    "text": "Mean harvest_kg where plot=C is 25.",
+    "plans": [
+      [
+        "mean",
+        "harvest_kg",
+        "",
+        "plot=C",
+        "25",
+        "kg",
+        ""
+      ]
+    ]
+  }
+]
