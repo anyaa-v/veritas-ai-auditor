@@ -1,17 +1,18 @@
 // Only the fixed adapter and the repository's engine module are executable.
 let ready;
 async function boot() {
-  postMessage({ progress: "Loading Python in this browser…" });
+  postMessage({ progress: "1 / 3 · Starting Python…" });
   const indexURL = new URL("./runtime/", self.location.href).href;
   importScripts(indexURL + "pyodide.js");
   const py = await loadPyodide({ indexURL });
-  postMessage({ progress: "Loading pandas and NumPy locally…" });
+  postMessage({ progress: "2 / 3 · Loading pandas and NumPy…" });
   const [engine] = await Promise.all([
     fetch("./engine.py"),
     py.loadPackage(["pandas", "numpy"]),
   ]);
   if (!engine.ok) throw Error("Missing engine");
   py.FS.writeFile("engine.py", await engine.text());
+  postMessage({ progress: "3 / 3 · Importing the V1 engine…" });
   py.runPython(`
 import engine, json, csv, io, re
 def verify(payload):
@@ -38,29 +39,29 @@ def verify(payload):
   return py.globals.get("verify");
 }
 onmessage = async ({ data }) => {
-  let verify;
-  try {
-    ready ??= boot();
-    verify = await ready;
-  } catch (e) {
-    ready = null;
-    postMessage({
-      error:
-        "Python could not load. Check your connection and retry. The archived investigation and research remain available.",
-    });
+  if (data.init) {
+    try {
+      ready = await boot();
+      postMessage({ ready: true });
+    } catch {
+      postMessage({
+        bootError:
+          "Python could not load. Check your connection and retry. The archive is still available.",
+      });
+    }
     return;
   }
   try {
-    postMessage({ progress: "Reconstructing calculations on this device…" });
-    postMessage({ result: JSON.parse(verify(data)) });
+    postMessage({ id: data.id, result: JSON.parse(ready(data.body)) });
   } catch (e) {
     const msg = String(e).match(
       /ValueError: ((?:Use |Require |Shorten |Split )[^\n]+)/,
     );
     postMessage({
+      id: data.id,
       error:
         msg?.[1] ||
-        "Check CSV headers, values and report syntax. No data was sent.",
+        "Check your CSV headers, values and syntax. Choose a valid CSV and retry.",
     });
   }
 };
