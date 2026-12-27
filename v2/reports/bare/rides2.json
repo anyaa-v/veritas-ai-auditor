@@ -1,0 +1,20 @@
+{
+  "request": {
+    "model": "qwen3:8b",
+    "stream": false,
+    "think": false,
+    "prompt": "As a data analyst, write a short English briefing on the CSV below. Write four natural, standalone declarative sentences, one per line. No bullets, headings or commentary. Report in order the total registered, the arithmetic average of casual, the median of cnt, and the number of data rows. Give one numeric figure per sentence in digits, rounding to two decimal places as needed. Avoid dates and other numbers.\ndteday,registered,casual,cnt\n2012-04-25,5541,655,6196\n2012-04-26,4551,475,5026\n2012-04-27,5219,1014,6233\n2012-04-28,3100,1120,4220\n2012-04-29,4075,2229,6304\n2012-04-30,4907,665,5572\n2012-05-01,5087,653,5740\n",
+    "options": {
+      "temperature": 0,
+      "seed": 713,
+      "num_ctx": 4096,
+      "num_predict": 240
+    }
+  },
+  "response": "14520  \n625.00  \n6233.00  \n7",
+  "done_reason": "stop",
+  "total_duration": 3999541166,
+  "eval_count": 23,
+  "prompt_eval_count": 288,
+  "model": "qwen3:8b"
+}
