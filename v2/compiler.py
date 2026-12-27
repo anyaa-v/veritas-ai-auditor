@@ -90,6 +90,10 @@ def validate(d,text,plans):
     represented=[]
     for p in plans:
         require(p.op not in ('unsupported','ambiguous'),'Unresolved component')
+        if p.op=='count' and p.field!='rows':
+            require(re.search(r'\b'+re.escape(p.field.lower())+r'\b',s),'Cannot substitute a non-null column count for a row count')
+        if p.op=='count' and p.field=='rows':
+            require(not re.search(r'\b(nonmissing|non-null|nonempty|nonblank)\b',s),'Row count cannot establish non-null count')
         if p.op in ('sum','median','mean','difference'):
             u=p.field.lower().split('_')[-1]
             u=u if u in units else 'number'
