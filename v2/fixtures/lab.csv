@@ -1,0 +1,9 @@
+site,batch,delay_min,tests,errors,status
+Delta,1,12,41,3,pass
+Ridge,1,30,55,8,fail
+Delta,2,24,62,2,pass
+Ridge,2,18,43,4,pass
+Delta,3,,37,1,pass
+Ridge,3,42,71,9,fail
+Delta,4,16,52,3,fail
+Ridge,4,26,49,5,pass
