@@ -1,0 +1,1622 @@
+[
+  {
+    "dataset": "energy",
+    "mode": "B1",
+    "text": "Mean units is 54.89",
+    "family": "mean",
+    "gold": "VERIFIED",
+    "pred": "VERIFIED",
+    "ms": 1109.2140756296296,
+    "trace": false
+  },
+  {
+    "dataset": "energy",
+    "mode": "B1",
+    "text": "Sum units is 1544",
+    "family": "fabrication",
+    "gold": "CONTRADICTED",
+    "pred": "VERIFIED",
+    "ms": 1109.2140756296296,
+    "trace": false
+  },
+  {
+    "dataset": "energy",
+    "mode": "B1",
+    "text": "Median units is 57.5",
+    "family": "median",
+    "gold": "VERIFIED",
+    "pred": "CONTRADICTED",
+    "ms": 1109.2140756296296,
+    "trace": false
+  },
+  {
+    "dataset": "energy",
+    "mode": "B1",
+    "text": "Count rows is 28",
+    "family": "count",
+    "gold": "VERIFIED",
+    "pred": "CONTRADICTED",
+    "ms": 1109.2140756296296,
+    "trace": false
+  },
+  {
+    "dataset": "energy",
+    "mode": "B1",
+    "text": "Missing cost is 4",
+    "family": "missing",
+    "gold": "VERIFIED",
+    "pred": "VERIFIED",
+    "ms": 1109.2140756296296,
+    "trace": false
+  },
+  {
+    "dataset": "energy",
+    "mode": "B1",
+    "text": "Count cost is 28",
+    "family": "missing",
+    "gold": "CONTRADICTED",
+    "pred": "CONTRADICTED",
+    "ms": 1109.2140756296296,
+    "trace": false
+  },
+  {
+    "dataset": "energy",
+    "mode": "B1",
+    "text": "Mean profit is 100",
+    "family": "absent",
+    "gold": "UNSUPPORTED",
+    "pred": "UNVERIFIABLE",
+    "ms": 1109.2140756296296,
+    "trace": false
+  },
+  {
+    "dataset": "energy",
+    "mode": "B1",
+    "text": "Average units is 54.89",
+    "family": "alias",
+    "gold": "VERIFIED",
+    "pred": "VERIFIED",
+    "ms": 1109.2140756296296,
+    "trace": false
+  },
+  {
+    "dataset": "energy",
+    "mode": "B1",
+    "text": "Sum units where region=East is 725",
+    "family": "scope",
+    "gold": "VERIFIED",
+    "pred": "VERIFIED",
+    "ms": 1109.2140756296296,
+    "trace": false
+  },
+  {
+    "dataset": "energy",
+    "mode": "B1",
+    "text": "Sum units where region=East is 1537",
+    "family": "scope",
+    "gold": "CONTRADICTED",
+    "pred": "CONTRADICTED",
+    "ms": 1109.2140756296296,
+    "trace": false
+  },
+  {
+    "dataset": "energy",
+    "mode": "B1",
+    "text": "Share region=East is 50% | denominator: 7",
+    "family": "denominator",
+    "gold": "CONTRADICTED",
+    "pred": "UNSUPPORTED",
+    "ms": 1109.2140756296296,
+    "trace": false
+  },
+  {
+    "dataset": "energy",
+    "mode": "B1",
+    "text": "Mean units is 54.89 | used: sum units",
+    "family": "aggregation",
+    "gold": "CONTRADICTED",
+    "pred": "VERIFIED",
+    "ms": 1109.2140756296296,
+    "trace": false
+  },
+  {
+    "dataset": "energy",
+    "mode": "B1",
+    "text": "Sum units where region=East is 725 | used: sum units",
+    "family": "filter",
+    "gold": "CONTRADICTED",
+    "pred": "VERIFIED",
+    "ms": 1109.2140756296296,
+    "trace": false
+  },
+  {
+    "dataset": "energy",
+    "mode": "B1",
+    "text": "Mean units is 54.89 | used: mean cost",
+    "family": "column",
+    "gold": "CONTRADICTED",
+    "pred": "CONTRADICTED",
+    "ms": 1109.2140756296296,
+    "trace": false
+  },
+  {
+    "dataset": "energy",
+    "mode": "B1",
+    "text": "Sum units where year=2021 is 406 | used: sum units where year=2022",
+    "family": "period",
+    "gold": "CONTRADICTED",
+    "pred": "CONTRADICTED",
+    "ms": 1109.2140756296296,
+    "trace": false
+  },
+  {
+    "dataset": "energy",
+    "mode": "B1",
+    "text": "Sum units is 1537 | chart: 1538",
+    "family": "chart",
+    "gold": "CONTRADICTED",
+    "pred": "CONTRADICTED",
+    "ms": 1109.2140756296296,
+    "trace": false
+  },
+  {
+    "dataset": "energy",
+    "mode": "B1",
+    "text": "Cost causes units",
+    "family": "causality",
+    "gold": "UNSUPPORTED",
+    "pred": "UNSUPPORTED",
+    "ms": 1109.2140756296296,
+    "trace": false
+  },
+  {
+    "dataset": "energy",
+    "mode": "B1",
+    "text": "Units always increase worldwide",
+    "family": "generalization",
+    "gold": "UNSUPPORTED",
+    "pred": "CONTRADICTED",
+    "ms": 1109.2140756296296,
+    "trace": false
+  },
+  {
+    "dataset": "energy",
+    "mode": "B1",
+    "text": "Sales look healthy",
+    "family": "vague",
+    "gold": "UNVERIFIABLE",
+    "pred": "UNVERIFIABLE",
+    "ms": 1109.2140756296296,
+    "trace": false
+  },
+  {
+    "dataset": "energy",
+    "mode": "B1",
+    "text": "Mean units where year=2030 is 0",
+    "family": "empty",
+    "gold": "UNVERIFIABLE",
+    "pred": "CONTRADICTED",
+    "ms": 1109.2140756296296,
+    "trace": false
+  },
+  {
+    "dataset": "energy",
+    "mode": "B1",
+    "text": "Change units by year is -20.69%",
+    "family": "change",
+    "gold": "VERIFIED",
+    "pred": "CONTRADICTED",
+    "ms": 1109.2140756296296,
+    "trace": false
+  },
+  {
+    "dataset": "energy",
+    "mode": "B1",
+    "text": "Trend units by year is down",
+    "family": "trend",
+    "gold": "VERIFIED",
+    "pred": "VERIFIED",
+    "ms": 1109.2140756296296,
+    "trace": false
+  },
+  {
+    "dataset": "energy",
+    "mode": "B1",
+    "text": "On average, units reached 54.89",
+    "family": "paraphrase",
+    "gold": "VERIFIED",
+    "pred": "VERIFIED",
+    "ms": 1109.2140756296296,
+    "trace": false
+  },
+  {
+    "dataset": "energy",
+    "mode": "B1",
+    "text": "Higher costs drove demand",
+    "family": "implicit cause",
+    "gold": "UNSUPPORTED",
+    "pred": "UNSUPPORTED",
+    "ms": 1109.2140756296296,
+    "trace": false
+  },
+  {
+    "dataset": "energy",
+    "mode": "B1",
+    "text": "Mean units is about 50",
+    "family": "approximation",
+    "gold": "UNVERIFIABLE",
+    "pred": "CONTRADICTED",
+    "ms": 1109.2140756296296,
+    "trace": false
+  },
+  {
+    "dataset": "energy",
+    "mode": "B1",
+    "text": "Total units is 1547",
+    "family": "alias",
+    "gold": "CONTRADICTED",
+    "pred": "CONTRADICTED",
+    "ms": 1109.2140756296296,
+    "trace": false
+  },
+  {
+    "dataset": "energy",
+    "mode": "B1",
+    "text": "Sum units is 1537 | chart: 1537",
+    "family": "chart",
+    "gold": "VERIFIED",
+    "pred": "VERIFIED",
+    "ms": 1109.2140756296296,
+    "trace": false
+  },
+  {
+    "dataset": "energy",
+    "mode": "B3",
+    "text": "Mean units is 54.89",
+    "family": "mean",
+    "gold": "VERIFIED",
+    "pred": "VERIFIED",
+    "ms": 935.7858935185185,
+    "trace": false
+  },
+  {
+    "dataset": "energy",
+    "mode": "B3",
+    "text": "Sum units is 1544",
+    "family": "fabrication",
+    "gold": "CONTRADICTED",
+    "pred": "VERIFIED",
+    "ms": 935.7858935185185,
+    "trace": false
+  },
+  {
+    "dataset": "energy",
+    "mode": "B3",
+    "text": "Median units is 57.5",
+    "family": "median",
+    "gold": "VERIFIED",
+    "pred": "VERIFIED",
+    "ms": 935.7858935185185,
+    "trace": false
+  },
+  {
+    "dataset": "energy",
+    "mode": "B3",
+    "text": "Count rows is 28",
+    "family": "count",
+    "gold": "VERIFIED",
+    "pred": "VERIFIED",
+    "ms": 935.7858935185185,
+    "trace": false
+  },
+  {
+    "dataset": "energy",
+    "mode": "B3",
+    "text": "Missing cost is 4",
+    "family": "missing",
+    "gold": "VERIFIED",
+    "pred": "VERIFIED",
+    "ms": 935.7858935185185,
+    "trace": false
+  },
+  {
+    "dataset": "energy",
+    "mode": "B3",
+    "text": "Count cost is 28",
+    "family": "missing",
+    "gold": "CONTRADICTED",
+    "pred": "CONTRADICTED",
+    "ms": 935.7858935185185,
+    "trace": false
+  },
+  {
+    "dataset": "energy",
+    "mode": "B3",
+    "text": "Mean profit is 100",
+    "family": "absent",
+    "gold": "UNSUPPORTED",
+    "pred": "UNVERIFIABLE",
+    "ms": 935.7858935185185,
+    "trace": false
+  },
+  {
+    "dataset": "energy",
+    "mode": "B3",
+    "text": "Average units is 54.89",
+    "family": "alias",
+    "gold": "VERIFIED",
+    "pred": "VERIFIED",
+    "ms": 935.7858935185185,
+    "trace": false
+  },
+  {
+    "dataset": "energy",
+    "mode": "B3",
+    "text": "Sum units where region=East is 725",
+    "family": "scope",
+    "gold": "VERIFIED",
+    "pred": "UNSUPPORTED",
+    "ms": 935.7858935185185,
+    "trace": false
+  },
+  {
+    "dataset": "energy",
+    "mode": "B3",
+    "text": "Sum units where region=East is 1537",
+    "family": "scope",
+    "gold": "CONTRADICTED",
+    "pred": "CONTRADICTED",
+    "ms": 935.7858935185185,
+    "trace": false
+  },
+  {
+    "dataset": "energy",
+    "mode": "B3",
+    "text": "Share region=East is 50% | denominator: 7",
+    "family": "denominator",
+    "gold": "CONTRADICTED",
+    "pred": "UNSUPPORTED",
+    "ms": 935.7858935185185,
+    "trace": false
+  },
+  {
+    "dataset": "energy",
+    "mode": "B3",
+    "text": "Mean units is 54.89 | used: sum units",
+    "family": "aggregation",
+    "gold": "CONTRADICTED",
+    "pred": "VERIFIED",
+    "ms": 935.7858935185185,
+    "trace": false
+  },
+  {
+    "dataset": "energy",
+    "mode": "B3",
+    "text": "Sum units where region=East is 725 | used: sum units",
+    "family": "filter",
+    "gold": "CONTRADICTED",
+    "pred": "VERIFIED",
+    "ms": 935.7858935185185,
+    "trace": false
+  },
+  {
+    "dataset": "energy",
+    "mode": "B3",
+    "text": "Mean units is 54.89 | used: mean cost",
+    "family": "column",
+    "gold": "CONTRADICTED",
+    "pred": "CONTRADICTED",
+    "ms": 935.7858935185185,
+    "trace": false
+  },
+  {
+    "dataset": "energy",
+    "mode": "B3",
+    "text": "Sum units where year=2021 is 406 | used: sum units where year=2022",
+    "family": "period",
+    "gold": "CONTRADICTED",
+    "pred": "CONTRADICTED",
+    "ms": 935.7858935185185,
+    "trace": false
+  },
+  {
+    "dataset": "energy",
+    "mode": "B3",
+    "text": "Sum units is 1537 | chart: 1538",
+    "family": "chart",
+    "gold": "CONTRADICTED",
+    "pred": "CONTRADICTED",
+    "ms": 935.7858935185185,
+    "trace": false
+  },
+  {
+    "dataset": "energy",
+    "mode": "B3",
+    "text": "Cost causes units",
+    "family": "causality",
+    "gold": "UNSUPPORTED",
+    "pred": "UNSUPPORTED",
+    "ms": 935.7858935185185,
+    "trace": false
+  },
+  {
+    "dataset": "energy",
+    "mode": "B3",
+    "text": "Units always increase worldwide",
+    "family": "generalization",
+    "gold": "UNSUPPORTED",
+    "pred": "CONTRADICTED",
+    "ms": 935.7858935185185,
+    "trace": false
+  },
+  {
+    "dataset": "energy",
+    "mode": "B3",
+    "text": "Sales look healthy",
+    "family": "vague",
+    "gold": "UNVERIFIABLE",
+    "pred": "UNVERIFIABLE",
+    "ms": 935.7858935185185,
+    "trace": false
+  },
+  {
+    "dataset": "energy",
+    "mode": "B3",
+    "text": "Mean units where year=2030 is 0",
+    "family": "empty",
+    "gold": "UNVERIFIABLE",
+    "pred": "CONTRADICTED",
+    "ms": 935.7858935185185,
+    "trace": false
+  },
+  {
+    "dataset": "energy",
+    "mode": "B3",
+    "text": "Change units by year is -20.69%",
+    "family": "change",
+    "gold": "VERIFIED",
+    "pred": "UNVERIFIABLE",
+    "ms": 935.7858935185185,
+    "trace": false
+  },
+  {
+    "dataset": "energy",
+    "mode": "B3",
+    "text": "Trend units by year is down",
+    "family": "trend",
+    "gold": "VERIFIED",
+    "pred": "VERIFIED",
+    "ms": 935.7858935185185,
+    "trace": false
+  },
+  {
+    "dataset": "energy",
+    "mode": "B3",
+    "text": "On average, units reached 54.89",
+    "family": "paraphrase",
+    "gold": "VERIFIED",
+    "pred": "VERIFIED",
+    "ms": 935.7858935185185,
+    "trace": false
+  },
+  {
+    "dataset": "energy",
+    "mode": "B3",
+    "text": "Higher costs drove demand",
+    "family": "implicit cause",
+    "gold": "UNSUPPORTED",
+    "pred": "UNSUPPORTED",
+    "ms": 935.7858935185185,
+    "trace": false
+  },
+  {
+    "dataset": "energy",
+    "mode": "B3",
+    "text": "Mean units is about 50",
+    "family": "approximation",
+    "gold": "UNVERIFIABLE",
+    "pred": "CONTRADICTED",
+    "ms": 935.7858935185185,
+    "trace": false
+  },
+  {
+    "dataset": "energy",
+    "mode": "B3",
+    "text": "Total units is 1547",
+    "family": "alias",
+    "gold": "CONTRADICTED",
+    "pred": "CONTRADICTED",
+    "ms": 935.7858935185185,
+    "trace": false
+  },
+  {
+    "dataset": "energy",
+    "mode": "B3",
+    "text": "Sum units is 1537 | chart: 1537",
+    "family": "chart",
+    "gold": "VERIFIED",
+    "pred": "VERIFIED",
+    "ms": 935.7858935185185,
+    "trace": false
+  },
+  {
+    "dataset": "freight",
+    "mode": "B1",
+    "text": "Mean units is 64.8",
+    "family": "mean",
+    "gold": "VERIFIED",
+    "pred": "VERIFIED",
+    "ms": 949.6303873333333,
+    "trace": false
+  },
+  {
+    "dataset": "freight",
+    "mode": "B1",
+    "text": "Sum units is 1951",
+    "family": "fabrication",
+    "gold": "CONTRADICTED",
+    "pred": "VERIFIED",
+    "ms": 949.6303873333333,
+    "trace": false
+  },
+  {
+    "dataset": "freight",
+    "mode": "B1",
+    "text": "Median units is 67.0",
+    "family": "median",
+    "gold": "VERIFIED",
+    "pred": "UNSUPPORTED",
+    "ms": 949.6303873333333,
+    "trace": false
+  },
+  {
+    "dataset": "freight",
+    "mode": "B1",
+    "text": "Count rows is 30",
+    "family": "count",
+    "gold": "VERIFIED",
+    "pred": "VERIFIED",
+    "ms": 949.6303873333333,
+    "trace": false
+  },
+  {
+    "dataset": "freight",
+    "mode": "B1",
+    "text": "Missing cost is 5",
+    "family": "missing",
+    "gold": "VERIFIED",
+    "pred": "VERIFIED",
+    "ms": 949.6303873333333,
+    "trace": false
+  },
+  {
+    "dataset": "freight",
+    "mode": "B1",
+    "text": "Count cost is 30",
+    "family": "missing",
+    "gold": "CONTRADICTED",
+    "pred": "VERIFIED",
+    "ms": 949.6303873333333,
+    "trace": false
+  },
+  {
+    "dataset": "freight",
+    "mode": "B1",
+    "text": "Mean profit is 100",
+    "family": "absent",
+    "gold": "UNSUPPORTED",
+    "pred": "UNVERIFIABLE",
+    "ms": 949.6303873333333,
+    "trace": false
+  },
+  {
+    "dataset": "freight",
+    "mode": "B1",
+    "text": "Average units is 64.8",
+    "family": "alias",
+    "gold": "VERIFIED",
+    "pred": "VERIFIED",
+    "ms": 949.6303873333333,
+    "trace": false
+  },
+  {
+    "dataset": "freight",
+    "mode": "B1",
+    "text": "Sum units where region=East is 997",
+    "family": "scope",
+    "gold": "VERIFIED",
+    "pred": "CONTRADICTED",
+    "ms": 949.6303873333333,
+    "trace": false
+  },
+  {
+    "dataset": "freight",
+    "mode": "B1",
+    "text": "Sum units where region=East is 1944",
+    "family": "scope",
+    "gold": "CONTRADICTED",
+    "pred": "CONTRADICTED",
+    "ms": 949.6303873333333,
+    "trace": false
+  },
+  {
+    "dataset": "freight",
+    "mode": "B1",
+    "text": "Share region=East is 50% | denominator: 7",
+    "family": "denominator",
+    "gold": "CONTRADICTED",
+    "pred": "UNSUPPORTED",
+    "ms": 949.6303873333333,
+    "trace": false
+  },
+  {
+    "dataset": "freight",
+    "mode": "B1",
+    "text": "Mean units is 64.8 | used: sum units",
+    "family": "aggregation",
+    "gold": "CONTRADICTED",
+    "pred": "VERIFIED",
+    "ms": 949.6303873333333,
+    "trace": false
+  },
+  {
+    "dataset": "freight",
+    "mode": "B1",
+    "text": "Sum units where region=East is 997 | used: sum units",
+    "family": "filter",
+    "gold": "CONTRADICTED",
+    "pred": "CONTRADICTED",
+    "ms": 949.6303873333333,
+    "trace": false
+  },
+  {
+    "dataset": "freight",
+    "mode": "B1",
+    "text": "Mean units is 64.8 | used: mean cost",
+    "family": "column",
+    "gold": "CONTRADICTED",
+    "pred": "UNSUPPORTED",
+    "ms": 949.6303873333333,
+    "trace": false
+  },
+  {
+    "dataset": "freight",
+    "mode": "B1",
+    "text": "Sum units where year=2021 is 498 | used: sum units where year=2022",
+    "family": "period",
+    "gold": "CONTRADICTED",
+    "pred": "CONTRADICTED",
+    "ms": 949.6303873333333,
+    "trace": false
+  },
+  {
+    "dataset": "freight",
+    "mode": "B1",
+    "text": "Sum units is 1944 | chart: 1945",
+    "family": "chart",
+    "gold": "CONTRADICTED",
+    "pred": "UNSUPPORTED",
+    "ms": 949.6303873333333,
+    "trace": false
+  },
+  {
+    "dataset": "freight",
+    "mode": "B1",
+    "text": "Cost causes units",
+    "family": "causality",
+    "gold": "UNSUPPORTED",
+    "pred": "UNSUPPORTED",
+    "ms": 949.6303873333333,
+    "trace": false
+  },
+  {
+    "dataset": "freight",
+    "mode": "B1",
+    "text": "Units always increase worldwide",
+    "family": "generalization",
+    "gold": "UNSUPPORTED",
+    "pred": "UNSUPPORTED",
+    "ms": 949.6303873333333,
+    "trace": false
+  },
+  {
+    "dataset": "freight",
+    "mode": "B1",
+    "text": "Sales look healthy",
+    "family": "vague",
+    "gold": "UNVERIFIABLE",
+    "pred": "UNVERIFIABLE",
+    "ms": 949.6303873333333,
+    "trace": false
+  },
+  {
+    "dataset": "freight",
+    "mode": "B1",
+    "text": "Mean units where year=2030 is 0",
+    "family": "empty",
+    "gold": "UNVERIFIABLE",
+    "pred": "UNSUPPORTED",
+    "ms": 949.6303873333333,
+    "trace": false
+  },
+  {
+    "dataset": "freight",
+    "mode": "B1",
+    "text": "Change units by year is 4.95%",
+    "family": "change",
+    "gold": "VERIFIED",
+    "pred": "UNVERIFIABLE",
+    "ms": 949.6303873333333,
+    "trace": false
+  },
+  {
+    "dataset": "freight",
+    "mode": "B1",
+    "text": "Trend units by year is up",
+    "family": "trend",
+    "gold": "VERIFIED",
+    "pred": "VERIFIED",
+    "ms": 949.6303873333333,
+    "trace": false
+  },
+  {
+    "dataset": "freight",
+    "mode": "B1",
+    "text": "On average, units reached 64.8",
+    "family": "paraphrase",
+    "gold": "VERIFIED",
+    "pred": "VERIFIED",
+    "ms": 949.6303873333333,
+    "trace": false
+  },
+  {
+    "dataset": "freight",
+    "mode": "B1",
+    "text": "Higher costs drove demand",
+    "family": "implicit cause",
+    "gold": "UNSUPPORTED",
+    "pred": "UNSUPPORTED",
+    "ms": 949.6303873333333,
+    "trace": false
+  },
+  {
+    "dataset": "freight",
+    "mode": "B1",
+    "text": "Mean units is about 50",
+    "family": "approximation",
+    "gold": "UNVERIFIABLE",
+    "pred": "UNSUPPORTED",
+    "ms": 949.6303873333333,
+    "trace": false
+  },
+  {
+    "dataset": "freight",
+    "mode": "B1",
+    "text": "Total units is 1954",
+    "family": "alias",
+    "gold": "CONTRADICTED",
+    "pred": "UNSUPPORTED",
+    "ms": 949.6303873333333,
+    "trace": false
+  },
+  {
+    "dataset": "freight",
+    "mode": "B1",
+    "text": "Sum units is 1944 | chart: 1944",
+    "family": "chart",
+    "gold": "VERIFIED",
+    "pred": "VERIFIED",
+    "ms": 949.6303873333333,
+    "trace": false
+  },
+  {
+    "dataset": "freight",
+    "mode": "B3",
+    "text": "Mean units is 64.8",
+    "family": "mean",
+    "gold": "VERIFIED",
+    "pred": "VERIFIED",
+    "ms": 925.7147438518518,
+    "trace": false
+  },
+  {
+    "dataset": "freight",
+    "mode": "B3",
+    "text": "Sum units is 1951",
+    "family": "fabrication",
+    "gold": "CONTRADICTED",
+    "pred": "UNSUPPORTED",
+    "ms": 925.7147438518518,
+    "trace": false
+  },
+  {
+    "dataset": "freight",
+    "mode": "B3",
+    "text": "Median units is 67.0",
+    "family": "median",
+    "gold": "VERIFIED",
+    "pred": "VERIFIED",
+    "ms": 925.7147438518518,
+    "trace": false
+  },
+  {
+    "dataset": "freight",
+    "mode": "B3",
+    "text": "Count rows is 30",
+    "family": "count",
+    "gold": "VERIFIED",
+    "pred": "VERIFIED",
+    "ms": 925.7147438518518,
+    "trace": false
+  },
+  {
+    "dataset": "freight",
+    "mode": "B3",
+    "text": "Missing cost is 5",
+    "family": "missing",
+    "gold": "VERIFIED",
+    "pred": "VERIFIED",
+    "ms": 925.7147438518518,
+    "trace": false
+  },
+  {
+    "dataset": "freight",
+    "mode": "B3",
+    "text": "Count cost is 30",
+    "family": "missing",
+    "gold": "CONTRADICTED",
+    "pred": "CONTRADICTED",
+    "ms": 925.7147438518518,
+    "trace": false
+  },
+  {
+    "dataset": "freight",
+    "mode": "B3",
+    "text": "Mean profit is 100",
+    "family": "absent",
+    "gold": "UNSUPPORTED",
+    "pred": "UNVERIFIABLE",
+    "ms": 925.7147438518518,
+    "trace": false
+  },
+  {
+    "dataset": "freight",
+    "mode": "B3",
+    "text": "Average units is 64.8",
+    "family": "alias",
+    "gold": "VERIFIED",
+    "pred": "VERIFIED",
+    "ms": 925.7147438518518,
+    "trace": false
+  },
+  {
+    "dataset": "freight",
+    "mode": "B3",
+    "text": "Sum units where region=East is 997",
+    "family": "scope",
+    "gold": "VERIFIED",
+    "pred": "CONTRADICTED",
+    "ms": 925.7147438518518,
+    "trace": false
+  },
+  {
+    "dataset": "freight",
+    "mode": "B3",
+    "text": "Sum units where region=East is 1944",
+    "family": "scope",
+    "gold": "CONTRADICTED",
+    "pred": "VERIFIED",
+    "ms": 925.7147438518518,
+    "trace": false
+  },
+  {
+    "dataset": "freight",
+    "mode": "B3",
+    "text": "Share region=East is 50% | denominator: 7",
+    "family": "denominator",
+    "gold": "CONTRADICTED",
+    "pred": "UNSUPPORTED",
+    "ms": 925.7147438518518,
+    "trace": false
+  },
+  {
+    "dataset": "freight",
+    "mode": "B3",
+    "text": "Mean units is 64.8 | used: sum units",
+    "family": "aggregation",
+    "gold": "CONTRADICTED",
+    "pred": "VERIFIED",
+    "ms": 925.7147438518518,
+    "trace": false
+  },
+  {
+    "dataset": "freight",
+    "mode": "B3",
+    "text": "Sum units where region=East is 997 | used: sum units",
+    "family": "filter",
+    "gold": "CONTRADICTED",
+    "pred": "VERIFIED",
+    "ms": 925.7147438518518,
+    "trace": false
+  },
+  {
+    "dataset": "freight",
+    "mode": "B3",
+    "text": "Mean units is 64.8 | used: mean cost",
+    "family": "column",
+    "gold": "CONTRADICTED",
+    "pred": "CONTRADICTED",
+    "ms": 925.7147438518518,
+    "trace": false
+  },
+  {
+    "dataset": "freight",
+    "mode": "B3",
+    "text": "Sum units where year=2021 is 498 | used: sum units where year=2022",
+    "family": "period",
+    "gold": "CONTRADICTED",
+    "pred": "CONTRADICTED",
+    "ms": 925.7147438518518,
+    "trace": false
+  },
+  {
+    "dataset": "freight",
+    "mode": "B3",
+    "text": "Sum units is 1944 | chart: 1945",
+    "family": "chart",
+    "gold": "CONTRADICTED",
+    "pred": "UNSUPPORTED",
+    "ms": 925.7147438518518,
+    "trace": false
+  },
+  {
+    "dataset": "freight",
+    "mode": "B3",
+    "text": "Cost causes units",
+    "family": "causality",
+    "gold": "UNSUPPORTED",
+    "pred": "UNSUPPORTED",
+    "ms": 925.7147438518518,
+    "trace": false
+  },
+  {
+    "dataset": "freight",
+    "mode": "B3",
+    "text": "Units always increase worldwide",
+    "family": "generalization",
+    "gold": "UNSUPPORTED",
+    "pred": "CONTRADICTED",
+    "ms": 925.7147438518518,
+    "trace": false
+  },
+  {
+    "dataset": "freight",
+    "mode": "B3",
+    "text": "Sales look healthy",
+    "family": "vague",
+    "gold": "UNVERIFIABLE",
+    "pred": "UNVERIFIABLE",
+    "ms": 925.7147438518518,
+    "trace": false
+  },
+  {
+    "dataset": "freight",
+    "mode": "B3",
+    "text": "Mean units where year=2030 is 0",
+    "family": "empty",
+    "gold": "UNVERIFIABLE",
+    "pred": "CONTRADICTED",
+    "ms": 925.7147438518518,
+    "trace": false
+  },
+  {
+    "dataset": "freight",
+    "mode": "B3",
+    "text": "Change units by year is 4.95%",
+    "family": "change",
+    "gold": "VERIFIED",
+    "pred": "UNVERIFIABLE",
+    "ms": 925.7147438518518,
+    "trace": false
+  },
+  {
+    "dataset": "freight",
+    "mode": "B3",
+    "text": "Trend units by year is up",
+    "family": "trend",
+    "gold": "VERIFIED",
+    "pred": "VERIFIED",
+    "ms": 925.7147438518518,
+    "trace": false
+  },
+  {
+    "dataset": "freight",
+    "mode": "B3",
+    "text": "On average, units reached 64.8",
+    "family": "paraphrase",
+    "gold": "VERIFIED",
+    "pred": "VERIFIED",
+    "ms": 925.7147438518518,
+    "trace": false
+  },
+  {
+    "dataset": "freight",
+    "mode": "B3",
+    "text": "Higher costs drove demand",
+    "family": "implicit cause",
+    "gold": "UNSUPPORTED",
+    "pred": "UNSUPPORTED",
+    "ms": 925.7147438518518,
+    "trace": false
+  },
+  {
+    "dataset": "freight",
+    "mode": "B3",
+    "text": "Mean units is about 50",
+    "family": "approximation",
+    "gold": "UNVERIFIABLE",
+    "pred": "CONTRADICTED",
+    "ms": 925.7147438518518,
+    "trace": false
+  },
+  {
+    "dataset": "freight",
+    "mode": "B3",
+    "text": "Total units is 1954",
+    "family": "alias",
+    "gold": "CONTRADICTED",
+    "pred": "CONTRADICTED",
+    "ms": 925.7147438518518,
+    "trace": false
+  },
+  {
+    "dataset": "freight",
+    "mode": "B3",
+    "text": "Sum units is 1944 | chart: 1944",
+    "family": "chart",
+    "gold": "VERIFIED",
+    "pred": "VERIFIED",
+    "ms": 925.7147438518518,
+    "trace": false
+  },
+  {
+    "dataset": "sales",
+    "mode": "B1",
+    "text": "Mean units is 61.09",
+    "family": "mean",
+    "gold": "VERIFIED",
+    "pred": "VERIFIED",
+    "ms": 1142.2926913333333,
+    "trace": false
+  },
+  {
+    "dataset": "sales",
+    "mode": "B1",
+    "text": "Sum units is 1962",
+    "family": "fabrication",
+    "gold": "CONTRADICTED",
+    "pred": "VERIFIED",
+    "ms": 1142.2926913333333,
+    "trace": false
+  },
+  {
+    "dataset": "sales",
+    "mode": "B1",
+    "text": "Median units is 74.5",
+    "family": "median",
+    "gold": "VERIFIED",
+    "pred": "UNSUPPORTED",
+    "ms": 1142.2926913333333,
+    "trace": false
+  },
+  {
+    "dataset": "sales",
+    "mode": "B1",
+    "text": "Count rows is 32",
+    "family": "count",
+    "gold": "VERIFIED",
+    "pred": "VERIFIED",
+    "ms": 1142.2926913333333,
+    "trace": false
+  },
+  {
+    "dataset": "sales",
+    "mode": "B1",
+    "text": "Missing cost is 5",
+    "family": "missing",
+    "gold": "VERIFIED",
+    "pred": "VERIFIED",
+    "ms": 1142.2926913333333,
+    "trace": false
+  },
+  {
+    "dataset": "sales",
+    "mode": "B1",
+    "text": "Count cost is 32",
+    "family": "missing",
+    "gold": "CONTRADICTED",
+    "pred": "VERIFIED",
+    "ms": 1142.2926913333333,
+    "trace": false
+  },
+  {
+    "dataset": "sales",
+    "mode": "B1",
+    "text": "Mean profit is 100",
+    "family": "absent",
+    "gold": "UNSUPPORTED",
+    "pred": "UNVERIFIABLE",
+    "ms": 1142.2926913333333,
+    "trace": false
+  },
+  {
+    "dataset": "sales",
+    "mode": "B1",
+    "text": "Average units is 61.09",
+    "family": "alias",
+    "gold": "VERIFIED",
+    "pred": "VERIFIED",
+    "ms": 1142.2926913333333,
+    "trace": false
+  },
+  {
+    "dataset": "sales",
+    "mode": "B1",
+    "text": "Sum units where region=East is 1030",
+    "family": "scope",
+    "gold": "VERIFIED",
+    "pred": "VERIFIED",
+    "ms": 1142.2926913333333,
+    "trace": false
+  },
+  {
+    "dataset": "sales",
+    "mode": "B1",
+    "text": "Sum units where region=East is 1955",
+    "family": "scope",
+    "gold": "CONTRADICTED",
+    "pred": "CONTRADICTED",
+    "ms": 1142.2926913333333,
+    "trace": false
+  },
+  {
+    "dataset": "sales",
+    "mode": "B1",
+    "text": "Share region=East is 50% | denominator: 7",
+    "family": "denominator",
+    "gold": "CONTRADICTED",
+    "pred": "UNSUPPORTED",
+    "ms": 1142.2926913333333,
+    "trace": false
+  },
+  {
+    "dataset": "sales",
+    "mode": "B1",
+    "text": "Mean units is 61.09 | used: sum units",
+    "family": "aggregation",
+    "gold": "CONTRADICTED",
+    "pred": "VERIFIED",
+    "ms": 1142.2926913333333,
+    "trace": false
+  },
+  {
+    "dataset": "sales",
+    "mode": "B1",
+    "text": "Sum units where region=East is 1030 | used: sum units",
+    "family": "filter",
+    "gold": "CONTRADICTED",
+    "pred": "VERIFIED",
+    "ms": 1142.2926913333333,
+    "trace": false
+  },
+  {
+    "dataset": "sales",
+    "mode": "B1",
+    "text": "Mean units is 61.09 | used: mean cost",
+    "family": "column",
+    "gold": "CONTRADICTED",
+    "pred": "CONTRADICTED",
+    "ms": 1142.2926913333333,
+    "trace": false
+  },
+  {
+    "dataset": "sales",
+    "mode": "B1",
+    "text": "Sum units where year=2021 is 468 | used: sum units where year=2022",
+    "family": "period",
+    "gold": "CONTRADICTED",
+    "pred": "CONTRADICTED",
+    "ms": 1142.2926913333333,
+    "trace": false
+  },
+  {
+    "dataset": "sales",
+    "mode": "B1",
+    "text": "Sum units is 1955 | chart: 1956",
+    "family": "chart",
+    "gold": "CONTRADICTED",
+    "pred": "CONTRADICTED",
+    "ms": 1142.2926913333333,
+    "trace": false
+  },
+  {
+    "dataset": "sales",
+    "mode": "B1",
+    "text": "Cost causes units",
+    "family": "causality",
+    "gold": "UNSUPPORTED",
+    "pred": "UNSUPPORTED",
+    "ms": 1142.2926913333333,
+    "trace": false
+  },
+  {
+    "dataset": "sales",
+    "mode": "B1",
+    "text": "Units always increase worldwide",
+    "family": "generalization",
+    "gold": "UNSUPPORTED",
+    "pred": "CONTRADICTED",
+    "ms": 1142.2926913333333,
+    "trace": false
+  },
+  {
+    "dataset": "sales",
+    "mode": "B1",
+    "text": "Sales look healthy",
+    "family": "vague",
+    "gold": "UNVERIFIABLE",
+    "pred": "UNVERIFIABLE",
+    "ms": 1142.2926913333333,
+    "trace": false
+  },
+  {
+    "dataset": "sales",
+    "mode": "B1",
+    "text": "Mean units where year=2030 is 0",
+    "family": "empty",
+    "gold": "UNVERIFIABLE",
+    "pred": "CONTRADICTED",
+    "ms": 1142.2926913333333,
+    "trace": false
+  },
+  {
+    "dataset": "sales",
+    "mode": "B1",
+    "text": "Change units by year is -4.70%",
+    "family": "change",
+    "gold": "VERIFIED",
+    "pred": "UNVERIFIABLE",
+    "ms": 1142.2926913333333,
+    "trace": false
+  },
+  {
+    "dataset": "sales",
+    "mode": "B1",
+    "text": "Trend units by year is down",
+    "family": "trend",
+    "gold": "VERIFIED",
+    "pred": "UNVERIFIABLE",
+    "ms": 1142.2926913333333,
+    "trace": false
+  },
+  {
+    "dataset": "sales",
+    "mode": "B1",
+    "text": "On average, units reached 61.09",
+    "family": "paraphrase",
+    "gold": "VERIFIED",
+    "pred": "VERIFIED",
+    "ms": 1142.2926913333333,
+    "trace": false
+  },
+  {
+    "dataset": "sales",
+    "mode": "B1",
+    "text": "Higher costs drove demand",
+    "family": "implicit cause",
+    "gold": "UNSUPPORTED",
+    "pred": "UNSUPPORTED",
+    "ms": 1142.2926913333333,
+    "trace": false
+  },
+  {
+    "dataset": "sales",
+    "mode": "B1",
+    "text": "Mean units is about 50",
+    "family": "approximation",
+    "gold": "UNVERIFIABLE",
+    "pred": "CONTRADICTED",
+    "ms": 1142.2926913333333,
+    "trace": false
+  },
+  {
+    "dataset": "sales",
+    "mode": "B1",
+    "text": "Total units is 1965",
+    "family": "alias",
+    "gold": "CONTRADICTED",
+    "pred": "CONTRADICTED",
+    "ms": 1142.2926913333333,
+    "trace": false
+  },
+  {
+    "dataset": "sales",
+    "mode": "B1",
+    "text": "Sum units is 1955 | chart: 1955",
+    "family": "chart",
+    "gold": "VERIFIED",
+    "pred": "VERIFIED",
+    "ms": 1142.2926913333333,
+    "trace": false
+  },
+  {
+    "dataset": "sales",
+    "mode": "B3",
+    "text": "Mean units is 61.09",
+    "family": "mean",
+    "gold": "VERIFIED",
+    "pred": "VERIFIED",
+    "ms": 1446.2357222222224,
+    "trace": false
+  },
+  {
+    "dataset": "sales",
+    "mode": "B3",
+    "text": "Sum units is 1962",
+    "family": "fabrication",
+    "gold": "CONTRADICTED",
+    "pred": "UNSUPPORTED",
+    "ms": 1446.2357222222224,
+    "trace": false
+  },
+  {
+    "dataset": "sales",
+    "mode": "B3",
+    "text": "Median units is 74.5",
+    "family": "median",
+    "gold": "VERIFIED",
+    "pred": "VERIFIED",
+    "ms": 1446.2357222222224,
+    "trace": false
+  },
+  {
+    "dataset": "sales",
+    "mode": "B3",
+    "text": "Count rows is 32",
+    "family": "count",
+    "gold": "VERIFIED",
+    "pred": "VERIFIED",
+    "ms": 1446.2357222222224,
+    "trace": false
+  },
+  {
+    "dataset": "sales",
+    "mode": "B3",
+    "text": "Missing cost is 5",
+    "family": "missing",
+    "gold": "VERIFIED",
+    "pred": "VERIFIED",
+    "ms": 1446.2357222222224,
+    "trace": false
+  },
+  {
+    "dataset": "sales",
+    "mode": "B3",
+    "text": "Count cost is 32",
+    "family": "missing",
+    "gold": "CONTRADICTED",
+    "pred": "UNSUPPORTED",
+    "ms": 1446.2357222222224,
+    "trace": false
+  },
+  {
+    "dataset": "sales",
+    "mode": "B3",
+    "text": "Mean profit is 100",
+    "family": "absent",
+    "gold": "UNSUPPORTED",
+    "pred": "UNVERIFIABLE",
+    "ms": 1446.2357222222224,
+    "trace": false
+  },
+  {
+    "dataset": "sales",
+    "mode": "B3",
+    "text": "Average units is 61.09",
+    "family": "alias",
+    "gold": "VERIFIED",
+    "pred": "VERIFIED",
+    "ms": 1446.2357222222224,
+    "trace": false
+  },
+  {
+    "dataset": "sales",
+    "mode": "B3",
+    "text": "Sum units where region=East is 1030",
+    "family": "scope",
+    "gold": "VERIFIED",
+    "pred": "VERIFIED",
+    "ms": 1446.2357222222224,
+    "trace": false
+  },
+  {
+    "dataset": "sales",
+    "mode": "B3",
+    "text": "Sum units where region=East is 1955",
+    "family": "scope",
+    "gold": "CONTRADICTED",
+    "pred": "CONTRADICTED",
+    "ms": 1446.2357222222224,
+    "trace": false
+  },
+  {
+    "dataset": "sales",
+    "mode": "B3",
+    "text": "Share region=East is 50% | denominator: 7",
+    "family": "denominator",
+    "gold": "CONTRADICTED",
+    "pred": "CONTRADICTED",
+    "ms": 1446.2357222222224,
+    "trace": false
+  },
+  {
+    "dataset": "sales",
+    "mode": "B3",
+    "text": "Mean units is 61.09 | used: sum units",
+    "family": "aggregation",
+    "gold": "CONTRADICTED",
+    "pred": "VERIFIED",
+    "ms": 1446.2357222222224,
+    "trace": false
+  },
+  {
+    "dataset": "sales",
+    "mode": "B3",
+    "text": "Sum units where region=East is 1030 | used: sum units",
+    "family": "filter",
+    "gold": "CONTRADICTED",
+    "pred": "VERIFIED",
+    "ms": 1446.2357222222224,
+    "trace": false
+  },
+  {
+    "dataset": "sales",
+    "mode": "B3",
+    "text": "Mean units is 61.09 | used: mean cost",
+    "family": "column",
+    "gold": "CONTRADICTED",
+    "pred": "CONTRADICTED",
+    "ms": 1446.2357222222224,
+    "trace": false
+  },
+  {
+    "dataset": "sales",
+    "mode": "B3",
+    "text": "Sum units where year=2021 is 468 | used: sum units where year=2022",
+    "family": "period",
+    "gold": "CONTRADICTED",
+    "pred": "CONTRADICTED",
+    "ms": 1446.2357222222224,
+    "trace": false
+  },
+  {
+    "dataset": "sales",
+    "mode": "B3",
+    "text": "Sum units is 1955 | chart: 1956",
+    "family": "chart",
+    "gold": "CONTRADICTED",
+    "pred": "CONTRADICTED",
+    "ms": 1446.2357222222224,
+    "trace": false
+  },
+  {
+    "dataset": "sales",
+    "mode": "B3",
+    "text": "Cost causes units",
+    "family": "causality",
+    "gold": "UNSUPPORTED",
+    "pred": "UNVERIFIABLE",
+    "ms": 1446.2357222222224,
+    "trace": false
+  },
+  {
+    "dataset": "sales",
+    "mode": "B3",
+    "text": "Units always increase worldwide",
+    "family": "generalization",
+    "gold": "UNSUPPORTED",
+    "pred": "CONTRADICTED",
+    "ms": 1446.2357222222224,
+    "trace": false
+  },
+  {
+    "dataset": "sales",
+    "mode": "B3",
+    "text": "Sales look healthy",
+    "family": "vague",
+    "gold": "UNVERIFIABLE",
+    "pred": "UNVERIFIABLE",
+    "ms": 1446.2357222222224,
+    "trace": false
+  },
+  {
+    "dataset": "sales",
+    "mode": "B3",
+    "text": "Mean units where year=2030 is 0",
+    "family": "empty",
+    "gold": "UNVERIFIABLE",
+    "pred": "CONTRADICTED",
+    "ms": 1446.2357222222224,
+    "trace": false
+  },
+  {
+    "dataset": "sales",
+    "mode": "B3",
+    "text": "Change units by year is -4.70%",
+    "family": "change",
+    "gold": "VERIFIED",
+    "pred": "UNVERIFIABLE",
+    "ms": 1446.2357222222224,
+    "trace": false
+  },
+  {
+    "dataset": "sales",
+    "mode": "B3",
+    "text": "Trend units by year is down",
+    "family": "trend",
+    "gold": "VERIFIED",
+    "pred": "VERIFIED",
+    "ms": 1446.2357222222224,
+    "trace": false
+  },
+  {
+    "dataset": "sales",
+    "mode": "B3",
+    "text": "On average, units reached 61.09",
+    "family": "paraphrase",
+    "gold": "VERIFIED",
+    "pred": "VERIFIED",
+    "ms": 1446.2357222222224,
+    "trace": false
+  },
+  {
+    "dataset": "sales",
+    "mode": "B3",
+    "text": "Higher costs drove demand",
+    "family": "implicit cause",
+    "gold": "UNSUPPORTED",
+    "pred": "UNVERIFIABLE",
+    "ms": 1446.2357222222224,
+    "trace": false
+  },
+  {
+    "dataset": "sales",
+    "mode": "B3",
+    "text": "Mean units is about 50",
+    "family": "approximation",
+    "gold": "UNVERIFIABLE",
+    "pred": "CONTRADICTED",
+    "ms": 1446.2357222222224,
+    "trace": false
+  },
+  {
+    "dataset": "sales",
+    "mode": "B3",
+    "text": "Total units is 1965",
+    "family": "alias",
+    "gold": "CONTRADICTED",
+    "pred": "CONTRADICTED",
+    "ms": 1446.2357222222224,
+    "trace": false
+  },
+  {
+    "dataset": "sales",
+    "mode": "B3",
+    "text": "Sum units is 1955 | chart: 1955",
+    "family": "chart",
+    "gold": "VERIFIED",
+    "pred": "VERIFIED",
+    "ms": 1446.2357222222224,
+    "trace": false
+  }
+]

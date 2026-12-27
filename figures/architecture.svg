@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="494.64pt" height="350.589937pt" viewBox="0 0 494.64 350.589937" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-27T15:15:22.127757</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.9.4, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 350.589937 
+L 494.64 350.589937 
+L 494.64 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="text_1">
+    <g id="patch_2">
+     <path d="M 217.106953 68.174106 
+L 277.533047 68.174106 
+Q 283.583047 68.174106 283.583047 62.124106 
+L 283.583047 51.478169 
+Q 283.583047 45.428169 277.533047 45.428169 
+L 217.106953 45.428169 
+Q 211.056953 45.428169 211.056953 51.478169 
+L 211.056953 62.124106 
+Q 211.056953 68.174106 217.106953 68.174106 
+z
+" style="fill: #e0f4f1; stroke: #087769; stroke-linejoin: miter"/>
+    </g>
+    <text style="font: 11px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="247.32" y="59.83645" transform="rotate(-0 247.32 59.83645)">CSV profile</text>
+   </g>
+   <g id="text_2">
+    <g id="patch_3">
+     <path d="M 212.314219 120.561306 
+L 282.325781 120.561306 
+Q 288.375781 120.561306 288.375781 114.511306 
+L 288.375781 103.865369 
+Q 288.375781 97.815369 282.325781 97.815369 
+L 212.314219 97.815369 
+Q 206.264219 97.815369 206.264219 103.865369 
+L 206.264219 114.511306 
+Q 206.264219 120.561306 212.314219 120.561306 
+z
+" style="fill: #e0f4f1; stroke: #087769; stroke-linejoin: miter"/>
+    </g>
+    <text style="font: 11px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="247.32" y="112.22365" transform="rotate(-0 247.32 112.22365)">Claim parser</text>
+   </g>
+   <g id="patch_4">
+    <path d="M 247.32 74.207739 
+Q 247.32 82.992949 247.32 90.660126 
+" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+    <path d="M 249.52 86.260126 
+L 247.32 90.660126 
+L 245.12 86.260126 
+" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+   </g>
+   <g id="text_3">
+    <g id="patch_5">
+     <path d="M 209.846953 172.948506 
+L 284.793047 172.948506 
+Q 290.843047 172.948506 290.843047 166.898506 
+L 290.843047 156.252569 
+Q 290.843047 150.202569 284.793047 150.202569 
+L 209.846953 150.202569 
+Q 203.796953 150.202569 203.796953 156.252569 
+L 203.796953 166.898506 
+Q 203.796953 172.948506 209.846953 172.948506 
+z
+" style="fill: #e0f4f1; stroke: #087769; stroke-linejoin: miter"/>
+    </g>
+    <text style="font: 11px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="247.32" y="164.61085" transform="rotate(-0 247.32 164.61085)">Scope checks</text>
+   </g>
+   <g id="patch_6">
+    <path d="M 247.32 126.594939 
+Q 247.32 135.380149 247.32 143.047326 
+" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+    <path d="M 249.52 138.647326 
+L 247.32 143.047326 
+L 245.12 138.647326 
+" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+   </g>
+   <g id="text_4">
+    <g id="patch_7">
+     <path d="M 219.825156 225.335706 
+L 274.814844 225.335706 
+Q 280.864844 225.335706 280.864844 219.285706 
+L 280.864844 208.639769 
+Q 280.864844 202.589769 274.814844 202.589769 
+L 219.825156 202.589769 
+Q 213.775156 202.589769 213.775156 208.639769 
+L 213.775156 219.285706 
+Q 213.775156 225.335706 219.825156 225.335706 
+z
+" style="fill: #e0f4f1; stroke: #087769; stroke-linejoin: miter"/>
+    </g>
+    <text style="font: 11px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="247.32" y="216.99805" transform="rotate(-0 247.32 216.99805)">Reduction</text>
+   </g>
+   <g id="patch_8">
+    <path d="M 247.32 178.982139 
+Q 247.32 187.767349 247.32 195.434526 
+" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+    <path d="M 249.52 191.034526 
+L 247.32 195.434526 
+L 245.12 191.034526 
+" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+   </g>
+   <g id="text_5">
+    <g id="patch_9">
+     <path d="M 214.064766 277.722906 
+L 280.575234 277.722906 
+Q 286.625234 277.722906 286.625234 271.672906 
+L 286.625234 261.026969 
+Q 286.625234 254.976969 280.575234 254.976969 
+L 214.064766 254.976969 
+Q 208.014766 254.976969 208.014766 261.026969 
+L 208.014766 271.672906 
+Q 208.014766 277.722906 214.064766 277.722906 
+z
+" style="fill: #e0f4f1; stroke: #087769; stroke-linejoin: miter"/>
+    </g>
+    <text style="font: 11px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="247.32" y="269.38525" transform="rotate(-0 247.32 269.38525)">Consistency</text>
+   </g>
+   <g id="patch_10">
+    <path d="M 247.32 231.369339 
+Q 247.32 240.154549 247.32 247.821726 
+" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+    <path d="M 249.52 243.421726 
+L 247.32 247.821726 
+L 245.12 243.421726 
+" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+   </g>
+   <g id="text_6">
+    <g id="patch_11">
+     <path d="M 228.235 330.110106 
+L 266.405 330.110106 
+Q 272.455 330.110106 272.455 324.060106 
+L 272.455 313.414169 
+Q 272.455 307.364169 266.405 307.364169 
+L 228.235 307.364169 
+Q 222.185 307.364169 222.185 313.414169 
+L 222.185 324.060106 
+Q 222.185 330.110106 228.235 330.110106 
+z
+" style="fill: #e0f4f1; stroke: #087769; stroke-linejoin: miter"/>
+    </g>
+    <text style="font: 11px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="247.32" y="321.77245" transform="rotate(-0 247.32 321.77245)">Verdict</text>
+   </g>
+   <g id="patch_12">
+    <path d="M 247.32 283.756539 
+Q 247.32 292.541749 247.32 300.208926 
+" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+    <path d="M 249.52 295.808926 
+L 247.32 300.208926 
+L 245.12 295.808926 
+" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+   </g>
+   <g id="text_7">
+    <text style="font: 700 13.2px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="7.2" y="17.229937" transform="rotate(-0 7.2 17.229937)">Verification pipeline</text>
+   </g>
+  </g>
+ </g>
+</svg>
