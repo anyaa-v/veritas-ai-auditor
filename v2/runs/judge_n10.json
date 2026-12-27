@@ -1,0 +1,38 @@
+{
+  "request": {
+    "model": "qwen3:8b",
+    "stream": false,
+    "think": false,
+    "prompt": "Check this claim against the CSV. VERIFIED if all claims are correct, CONTRADICTED for a wrong value or denominator, UNSUPPORTED for causal conclusions or absent evidence, UNVERIFIABLE for ambiguity or incompatible units. Use absolute tolerance 0.005.\nperiod,units,orders,lines\n201102,5340,21,419\n201103,8690,25,545\n201104,2287,14,226\n201105,9788,39,723\n201106,9705,31,590\n201107,5664,22,448\n201108,7958,28,569\n\nClaim: The average orders for the period is 21.",
+    "options": {
+      "temperature": 0,
+      "seed": 713,
+      "num_ctx": 4096,
+      "num_predict": 60
+    },
+    "format": {
+      "type": "object",
+      "properties": {
+        "answer": {
+          "type": "string",
+          "enum": [
+            "VERIFIED",
+            "CONTRADICTED",
+            "UNSUPPORTED",
+            "UNVERIFIABLE"
+          ]
+        }
+      },
+      "required": [
+        "answer"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "response": "{\"answer\": \"VERIFIED\"}",
+  "done_reason": "stop",
+  "total_duration": 1389730958,
+  "eval_count": 8,
+  "prompt_eval_count": 225,
+  "model": "qwen3:8b"
+}

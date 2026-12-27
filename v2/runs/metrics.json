@@ -1,0 +1,416 @@
+{
+  "E008": {
+    "B2": {
+      "n": 32,
+      "correct": 13,
+      "accuracy": 0.40625,
+      "macro_f1": 0.23958333333333331,
+      "coverage": 0.75,
+      "selective": 0.5416666666666666,
+      "abstention": 0.25,
+      "false_verified": 2,
+      "false_verification_rate": 0.10526315789473684,
+      "false_discovery": 0.4,
+      "invalid": 0,
+      "evidence_correct": null,
+      "classes": {
+        "VERIFIED": {
+          "support": 13,
+          "precision": 0.6,
+          "recall": 0.23076923076923078,
+          "f1": 0.3333333333333333
+        },
+        "CONTRADICTED": {
+          "support": 13,
+          "precision": 0.5263157894736842,
+          "recall": 0.7692307692307693,
+          "f1": 0.625
+        },
+        "UNSUPPORTED": {
+          "support": 2,
+          "precision": 0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "UNVERIFIABLE": {
+          "support": 4,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      }
+    },
+    "V1": {
+      "n": 32,
+      "correct": 7,
+      "accuracy": 0.21875,
+      "macro_f1": 0.2987012987012987,
+      "coverage": 0.0625,
+      "selective": 1.0,
+      "abstention": 0.90625,
+      "false_verified": 0,
+      "false_verification_rate": 0.0,
+      "false_discovery": 0.0,
+      "invalid": 0,
+      "evidence_correct": 1.0,
+      "classes": {
+        "VERIFIED": {
+          "support": 13,
+          "precision": 1.0,
+          "recall": 0.07692307692307693,
+          "f1": 0.14285714285714285
+        },
+        "CONTRADICTED": {
+          "support": 13,
+          "precision": 1.0,
+          "recall": 0.07692307692307693,
+          "f1": 0.14285714285714285
+        },
+        "UNSUPPORTED": {
+          "support": 2,
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666
+        },
+        "UNVERIFIABLE": {
+          "support": 4,
+          "precision": 0.13793103448275862,
+          "recall": 1.0,
+          "f1": 0.24242424242424243
+        }
+      }
+    },
+    "judge": {
+      "n": 32,
+      "correct": 15,
+      "accuracy": 0.46875,
+      "macro_f1": 0.3107638888888889,
+      "coverage": 0.75,
+      "selective": 0.5833333333333334,
+      "abstention": 0.03125,
+      "false_verified": 8,
+      "false_verification_rate": 0.42105263157894735,
+      "false_discovery": 0.42105263157894735,
+      "invalid": 0,
+      "evidence_correct": null,
+      "classes": {
+        "VERIFIED": {
+          "support": 13,
+          "precision": 0.5789473684210527,
+          "recall": 0.8461538461538461,
+          "f1": 0.6875
+        },
+        "CONTRADICTED": {
+          "support": 13,
+          "precision": 0.6,
+          "recall": 0.23076923076923078,
+          "f1": 0.3333333333333333
+        },
+        "UNSUPPORTED": {
+          "support": 2,
+          "precision": 0.14285714285714285,
+          "recall": 0.5,
+          "f1": 0.2222222222222222
+        },
+        "UNVERIFIABLE": {
+          "support": 4,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      }
+    },
+    "semantic": {
+      "n": 32,
+      "correct": 8,
+      "accuracy": 0.25,
+      "macro_f1": 0.20416666666666666,
+      "coverage": 0.375,
+      "selective": 0.5833333333333334,
+      "abstention": 0.625,
+      "false_verified": 2,
+      "false_verification_rate": 0.10526315789473684,
+      "false_discovery": 0.4,
+      "invalid": 0,
+      "evidence_correct": 0.25,
+      "classes": {
+        "VERIFIED": {
+          "support": 13,
+          "precision": 0.6,
+          "recall": 0.23076923076923078,
+          "f1": 0.3333333333333333
+        },
+        "CONTRADICTED": {
+          "support": 13,
+          "precision": 0.5714285714285714,
+          "recall": 0.3076923076923077,
+          "f1": 0.4
+        },
+        "UNSUPPORTED": {
+          "support": 2,
+          "precision": 0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "UNVERIFIABLE": {
+          "support": 4,
+          "precision": 0.05,
+          "recall": 0.25,
+          "f1": 0.08333333333333333
+        }
+      }
+    },
+    "V2": {
+      "n": 32,
+      "correct": 2,
+      "accuracy": 0.0625,
+      "macro_f1": 0.029411764705882353,
+      "coverage": 0.0625,
+      "selective": 0.0,
+      "abstention": 0.9375,
+      "false_verified": 1,
+      "false_verification_rate": 0.05263157894736842,
+      "false_discovery": 1.0,
+      "invalid": 0,
+      "evidence_correct": 0.0,
+      "classes": {
+        "VERIFIED": {
+          "support": 13,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "CONTRADICTED": {
+          "support": 13,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "UNSUPPORTED": {
+          "support": 2,
+          "precision": 0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "UNVERIFIABLE": {
+          "support": 4,
+          "precision": 0.06666666666666667,
+          "recall": 0.5,
+          "f1": 0.11764705882352941
+        }
+      }
+    }
+  },
+  "E007": {
+    "n": 32,
+    "exact": 1,
+    "validated_exact": 0,
+    "accepted": 2,
+    "computable": 26,
+    "oracle_correct": 26,
+    "correct_when_exact": 0,
+    "exact_computable": 0
+  },
+  "E009": {
+    "B2": {
+      "n": 16,
+      "correct": 5,
+      "accuracy": 0.3125,
+      "macro_f1": 0.11904761904761904,
+      "coverage": 1.0,
+      "selective": 0.3125,
+      "abstention": 0.0,
+      "false_verified": 9,
+      "false_verification_rate": 0.6428571428571429,
+      "false_discovery": 1.0,
+      "invalid": 0,
+      "evidence_correct": null,
+      "classes": {
+        "VERIFIED": {
+          "support": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "CONTRADICTED": {
+          "support": 14,
+          "precision": 0.7142857142857143,
+          "recall": 0.35714285714285715,
+          "f1": 0.47619047619047616
+        },
+        "UNSUPPORTED": {
+          "support": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        "UNVERIFIABLE": {
+          "support": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        }
+      }
+    },
+    "V1": {
+      "n": 16,
+      "correct": 0,
+      "accuracy": 0.0,
+      "macro_f1": 0.0,
+      "coverage": 0.0,
+      "selective": null,
+      "abstention": 1.0,
+      "false_verified": 0,
+      "false_verification_rate": 0.0,
+      "false_discovery": null,
+      "invalid": 0,
+      "evidence_correct": null,
+      "classes": {
+        "VERIFIED": {
+          "support": 2,
+          "precision": 0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "CONTRADICTED": {
+          "support": 14,
+          "precision": 0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "UNSUPPORTED": {
+          "support": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        "UNVERIFIABLE": {
+          "support": 0,
+          "precision": 0.0,
+          "recall": 0,
+          "f1": 0.0
+        }
+      }
+    },
+    "judge": {
+      "n": 16,
+      "correct": 4,
+      "accuracy": 0.25,
+      "macro_f1": 0.125,
+      "coverage": 1.0,
+      "selective": 0.25,
+      "abstention": 0.0,
+      "false_verified": 12,
+      "false_verification_rate": 0.8571428571428571,
+      "false_discovery": 0.8571428571428571,
+      "invalid": 0,
+      "evidence_correct": null,
+      "classes": {
+        "VERIFIED": {
+          "support": 2,
+          "precision": 0.14285714285714285,
+          "recall": 1.0,
+          "f1": 0.25
+        },
+        "CONTRADICTED": {
+          "support": 14,
+          "precision": 1.0,
+          "recall": 0.14285714285714285,
+          "f1": 0.25
+        },
+        "UNSUPPORTED": {
+          "support": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        "UNVERIFIABLE": {
+          "support": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        }
+      }
+    },
+    "semantic": {
+      "n": 16,
+      "correct": 12,
+      "accuracy": 0.75,
+      "macro_f1": 0.45833333333333337,
+      "coverage": 0.75,
+      "selective": 1.0,
+      "abstention": 0.25,
+      "false_verified": 0,
+      "false_verification_rate": 0.0,
+      "false_discovery": 0.0,
+      "invalid": 0,
+      "evidence_correct": 0.5,
+      "classes": {
+        "VERIFIED": {
+          "support": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "CONTRADICTED": {
+          "support": 14,
+          "precision": 1.0,
+          "recall": 0.7142857142857143,
+          "f1": 0.8333333333333334
+        },
+        "UNSUPPORTED": {
+          "support": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        "UNVERIFIABLE": {
+          "support": 0,
+          "precision": 0.0,
+          "recall": 0,
+          "f1": 0.0
+        }
+      }
+    },
+    "V2": {
+      "n": 16,
+      "correct": 9,
+      "accuracy": 0.5625,
+      "macro_f1": 0.1956521739130435,
+      "coverage": 0.5625,
+      "selective": 1.0,
+      "abstention": 0.4375,
+      "false_verified": 0,
+      "false_verification_rate": 0.0,
+      "false_discovery": null,
+      "invalid": 0,
+      "evidence_correct": 0.5555555555555556,
+      "classes": {
+        "VERIFIED": {
+          "support": 2,
+          "precision": 0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "CONTRADICTED": {
+          "support": 14,
+          "precision": 1.0,
+          "recall": 0.6428571428571429,
+          "f1": 0.782608695652174
+        },
+        "UNSUPPORTED": {
+          "support": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        "UNVERIFIABLE": {
+          "support": 0,
+          "precision": 0.0,
+          "recall": 0,
+          "f1": 0.0
+        }
+      }
+    }
+  }
+}

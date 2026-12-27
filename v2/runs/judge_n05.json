@@ -1,0 +1,38 @@
+{
+  "request": {
+    "model": "qwen3:8b",
+    "stream": false,
+    "think": false,
+    "prompt": "Check this claim against the CSV. VERIFIED if all claims are correct, CONTRADICTED for a wrong value or denominator, UNSUPPORTED for causal conclusions or absent evidence, UNVERIFIABLE for ambiguity or incompatible units. Use absolute tolerance 0.005.\ndteday,registered,casual,cnt\n2012-04-25,5541,655,6196\n2012-04-26,4551,475,5026\n2012-04-27,5219,1014,6233\n2012-04-28,3100,1120,4220\n2012-04-29,4075,2229,6304\n2012-04-30,4907,665,5572\n2012-05-01,5087,653,5740\n\nClaim: The total registered users for the period is 35686.",
+    "options": {
+      "temperature": 0,
+      "seed": 713,
+      "num_ctx": 4096,
+      "num_predict": 60
+    },
+    "format": {
+      "type": "object",
+      "properties": {
+        "answer": {
+          "type": "string",
+          "enum": [
+            "VERIFIED",
+            "CONTRADICTED",
+            "UNSUPPORTED",
+            "UNVERIFIABLE"
+          ]
+        }
+      },
+      "required": [
+        "answer"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "response": "{\"answer\": \"VERIFIED\"}",
+  "done_reason": "stop",
+  "total_duration": 2094096125,
+  "eval_count": 8,
+  "prompt_eval_count": 277,
+  "model": "qwen3:8b"
+}

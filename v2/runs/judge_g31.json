@@ -1,0 +1,38 @@
+{
+  "request": {
+    "model": "qwen3:8b",
+    "stream": false,
+    "think": false,
+    "prompt": "Check this claim against the CSV. VERIFIED if all claims are correct, CONTRADICTED for a wrong value or denominator, UNSUPPORTED for causal conclusions or absent evidence, UNVERIFIABLE for ambiguity or incompatible units. Use absolute tolerance 0.005.\ncrop,plot,water_l,harvest_kg,week\nrye,A,120,14,1\noats,B,100,22,1\nrye,C,180,30,2\noats,A,160,18,2\nrye,B,140,16,3\noats,C,200,24,3\nrye,A,110,21,4\noats,B,190,29,4\n\nClaim: Sum water_l where crop=rye is 550.",
+    "options": {
+      "temperature": 0,
+      "seed": 713,
+      "num_ctx": 4096,
+      "num_predict": 60
+    },
+    "format": {
+      "type": "object",
+      "properties": {
+        "answer": {
+          "type": "string",
+          "enum": [
+            "VERIFIED",
+            "CONTRADICTED",
+            "UNSUPPORTED",
+            "UNVERIFIABLE"
+          ]
+        }
+      },
+      "required": [
+        "answer"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "response": "{\"answer\": \"VERIFIED\"}",
+  "done_reason": "stop",
+  "total_duration": 1402101583,
+  "eval_count": 8,
+  "prompt_eval_count": 205,
+  "model": "qwen3:8b"
+}
