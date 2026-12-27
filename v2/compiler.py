@@ -118,3 +118,47 @@ def validate(d,text,plans):
             value=str(value).lower()
             if len(value)>1 and re.search(r'\b'+re.escape(value)+r'\b',s):
                 require(any(value in [p.expected.lower(),p.other.lower()]+[f.value.lower() for f in p.filters] for p in plans),'Unassigned category')
+
+def abstain(d,text,why,trace,verdict=U):
+    return dict(id=1,text=text,verdict=verdict,category=why,severity='review' if verdict==U else 'medium',source=d.attrs.get('source'),rows=[],steps=[],actual=None,delta=None,operation='',variables=[],filters=[],expected=None,dependencies=[],requires='Clarify the measure, population and unit',semantic=trace)
+def execute(d,text,response,validated=True):
+    trace=dict(original=text,source=d.attrs.get('source'),model_record=response,validation='pending' if validated else 'type checks only')
+    try:
+        require(response.get('done_reason')=='stop','Incomplete generation')
+        objdata=json.loads(response['response'])
+        require(isinstance(objdata,dict) and set(objdata)=={'claims'} and isinstance(objdata['claims'],list) and 1<=len(objdata['claims'])<=6,'Malformed claim list')
+        plans=[parse(d,x) for x in objdata['claims']]
+        trace['plans']=[asdict(p) for p in plans]
+        if validated:
+            validate(d,text,plans)
+            trace['validation']='passed'
+        outputs=[]
+        for j,p in enumerate(plans):
+            if p.op in ('unsupported','ambiguous'):
+                a=abstain(d,text,'Missing evidence or unsupported operation' if p.op=='unsupported' else 'Ambiguous claim',trace,S if p.op=='unsupported' else U)
+            else:
+                query=render(p)
+                computed=audit(d,query)
+                require(len(computed)==1 and computed[0]['operation']==p.op,'Operation could not be reconstructed')
+                a=computed[0];a['text']=text
+                a['semantic']={**trace,'canonical':query,'atom':j+1}
+            a['id']=j+1;outputs.append(a)
+        return outputs
+    except (ValueError,KeyError,TypeError,IndexError,AttributeError,OverflowError,RecursionError) as e:
+        trace['validation']='rejected: '+str(e)[:160]
+        return [abstain(d,text,trace['validation'],trace)]
+def semantic_audit(d,report:str)->list:
+    lines=[x.strip() for x in report.splitlines() if x.strip()]
+    require(len(lines)<=12 and all(len(t)<=600 for t in lines),'Semantic mode accepts up to 12 lines of 600 characters')
+    require(len(d.columns)<=30 and all(len(x)<=60 for x in d),'Use at most 30 short column names in semantic mode')
+    results=[]
+    for text in lines:
+        try:
+            require(len(prompt(d,text))<7500,'Schema exceeds semantic context budget')
+            atoms=execute(d,text,interpret(d,text))
+        except (OSError,ValueError,TypeError,KeyError,TimeoutError) as e:
+            atoms=[abstain(d,text,'Local interpretation unavailable. Check Ollama and qwen3:8b.',dict(original=text,error=str(e)[:180]))]
+        for a in atoms:
+            a['id']=len(results)+1
+            results.append(a)
+    return results

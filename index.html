@@ -4,6 +4,8 @@
 </style>
 <header><b class=logo>VERITAS</b><span>Evidence-Grounded AI Auditor</span><strong id=status>Offline</strong></header>
 <main><h1>Audit workspace</h1><article><section><h2>Investigation</h2><select id=sample><option value=sample>Orders · scope and missing values</option><option value=second>Visits · trends and chart checks</option></select><label>Use your own CSV<input type=file accept=.csv id=file></label><details><summary id=summary>Dataset profile</summary><div id=data></div><pre id=schema></pre></details>
+<label>Verification mode<select id=mode><option value=offline>Offline · VERITAS V1</option><option value=semantic>Semantic · V2 with local Qwen3</option></select></label>
+<small id=hint hidden>One statement per line, including compound claims. Local Ollama receives the text, column types and sample categories. Calculations stay in VERITAS.</small>
 <label>Analytical report<textarea id=report></textarea></label><button id=run>Run audit →</button><progress id=progress value=0></progress>
 <details><summary>Supported phrasing</summary>Use one statement per line. Replace names with single-word headers. Examples use the sample schema.<pre>Count rows is 24
 Mean units where region=East is 45
@@ -25,17 +27,18 @@ document.querySelectorAll('#list button').forEach(x=>x.classList.toggle('active'
 $('result').textContent='Reported '+(a.expected??'—')+'   →   Reconstructed '+(a.actual??'—')
 $('reason').textContent=a.category+' · '+a.severity+' severity'+(a.delta==null?'':' · Δ '+Number(a.delta.toFixed(5)))
 $('graph').replaceChildren()
-for(let [k,v] of Object.entries({CSV:a.source,Subset:{filters:a.filters,zeroBasedRows:a.rows},Operation:[a.operation,a.variables,a.steps],Result:[a.actual,a.delta],Claim:[a.text,a.dependencies],Verdict:[a.verdict,a.category]})){
+for(let [k,v] of Object.entries({CSV:a.source,...(a.semantic?{Interpretation:a.semantic}:{}),Subset:{filters:a.filters,zeroBasedRows:a.rows},Operation:[a.operation,a.variables,a.steps],Result:[a.actual,a.delta],Claim:[a.text,a.dependencies],Verdict:[a.verdict,a.category]})){
 let n=el('button',k);n.onclick=()=>{$('detail').textContent=JSON.stringify(v,null,2);[...$('graph').children].forEach(x=>x.classList.toggle('active',x===n))};if(k!='CSV')$('graph').append('→');$('graph').append(n);if(k=='Subset')n.click()}}
 async function run(){
-$('run').disabled=true;$('progress').removeAttribute('value');$('status').textContent='Reconstructing…';last=null;for(let k of ['list','graph','detail','reason','stats','result','schema','data','summary'])$(k).replaceChildren()
-try{let x=await(await fetch('/audit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({csv,report:$('report').value})})).json();if(x.error)throw Error(x.error)
+$('run').disabled=true;$('progress').removeAttribute('value');$('status').textContent=$('mode').value=='semantic'?'Interpreting locally…':'Reconstructing…';last=null;for(let k of ['list','graph','detail','reason','stats','result','schema','data','summary'])$(k).replaceChildren()
+try{let x=await(await fetch('/audit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({csv,mode:$('mode').value,report:$('report').value})})).json();if(x.error)throw Error(x.error)
 last=x;let p=x.profile;$('summary').textContent=p.rows+' rows · '+Object.keys(p.columns).length+' columns · Preview';table($('data'),[Object.keys(p.columns),...p.preview]);$('schema').textContent=JSON.stringify({...p,preview:undefined},null,2)
 let counts={};for(let a of x.claims){let b=el('button',a.text);let i=el('i',a.verdict);i.className=a.verdict;b.append(i);b.onclick=()=>show(a,b);$('list').append(b);counts[a.category+' ('+a.severity+')']=(counts[a.category+' ('+a.severity+')']||0)+1}
-$('stats').textContent=Object.entries(counts).map(([k,v])=>v+' '+k).join(' · ');$('list').firstChild?.click();$('status').textContent=x.claims.length+' claims reviewed'
+$('stats').textContent=Object.entries(counts).map(([k,v])=>v+' '+k).join(' · ');$('list').firstChild?.click();$('status').textContent=x.claims.length+' claims reviewed'+(x.mode=='semantic'?' · V2':'')
 }catch(e){$('status').textContent=e.message}finally{$('run').disabled=false;$('progress').value=1}}
 $('sample').onchange=async()=>{let k=$('sample').value;$('file').value='';csv=await(await fetch('/'+k)).text();$('report').value=k=='sample'?'Count rows is 24.\nShare region=East is 50%.\nMissing cost is 0.\nCost causes units.\nSales look healthy.':'Trend units by year is up.\nCount rows is 26 | chart: 30.\nMedian units is 50.';run()}
 $('file').onchange=async()=>{csv=await $('file').files[0].text();$('report').value='';run()}
+$('mode').onchange=()=>{$('hint').hidden=$('mode').value!='semantic';$('status').textContent='Run audit to apply mode'}
 $('run').onclick=run;$('save').onclick=()=>{if(!last)return;let a=el('a','');a.href=URL.createObjectURL(new Blob([JSON.stringify(last,null,2)]));a.download='audit.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 $('sample').onchange();fetch('/metrics').then(r=>r.json()).then(m=>table($('metrics'),[['Method','Macro F1','Accuracy','Coverage','Selective accuracy','ms'],...Object.entries(m).map(([k,x])=>[k,...['macro','accuracy','coverage','selective','ms'].map(j=>x[j].toFixed(3))])]))
 </script>
