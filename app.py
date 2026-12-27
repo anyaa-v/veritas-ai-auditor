@@ -20,6 +20,7 @@ ROUTES = {
 for filename, kind in {
     "ui.js": "text/javascript",
     "style.css": "text/css",
+    "prism.js": "text/javascript",
     "prism.png": "image/png",
     "manrope.ttf": "font/ttf",
     "news.ttf": "font/ttf",

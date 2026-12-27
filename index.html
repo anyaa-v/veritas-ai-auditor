@@ -25,6 +25,7 @@
     />
     <link rel="stylesheet" href="/style.css" />
     <script defer src="/ui.js"></script>
+    <script defer src="/prism.js"></script>
   </head>
   <body>
     <svg aria-hidden="true" class="sprites" xmlns="http://www.w3.org/2000/svg">
@@ -92,27 +93,35 @@
       <section id="overview" class="page">
         <div class="hero">
           <div class="optics" aria-hidden="true">
-            <img src="/prism.png" alt="" /><svg viewBox="0 0 1536 1024">
+            <img src="/prism.png" alt="" /><canvas id="glass"></canvas
+            ><span class="optic-label inputbeam">AI claim</span
+            ><span class="optic-label calcbeam">Calculation</span
+            ><span class="optic-label proofbeam">Evidence</span
+            ><span class="optic-label verdictbeam">Verdict</span
+            ><svg viewBox="0 0 1536 1024">
               <path d="M0 450 495 475 947 435 1536 305" />
               <path d="M495 475 945 435 1536 548" />
               <circle cx="495" cy="475" r="6" />
               <circle cx="945" cy="435" r="5" />
             </svg>
           </div>
+          <button id="motion" hidden aria-label="Pause prism animation">
+            Ⅱ
+          </button>
           <div class="wrap copy">
             <div class="kicker">
               <span class="dot"></span> Evidence-grounded AI auditor
             </div>
             <h1>Correct answer.<br /><em>Wrong evidence.</em></h1>
             <p>
-              Trace AI-generated claims back to the data. Reconstruct the
-              calculation and see whether the evidence holds up.
+              Check AI claims against your CSV. See the reported value, the
+              actual result and the calculation behind it.
             </p>
             <div class="actions">
               <a href="#lab" class="primary"
-                >Open Audit Lab <svg><use href="#arrow" /></svg></a
+                >Start an Audit <svg><use href="#arrow" /></svg></a
               ><a href="#investigation" class="secondary"
-                ><span class="play">▶</span> Watch investigation</a
+                ><span class="play">▶</span> Replay a real case</a
               >
             </div>
           </div>
@@ -173,7 +182,8 @@
         <div class="labgrid">
           <div class="inputs">
             <div class="row">
-              <label for="sample">Dataset</label
+              <label for="sample"
+                ><span class="stepnum">01</span> Choose data</label
               ><label class="upload" for="file"
                 >↑ Upload CSV<input
                   id="file"
@@ -184,23 +194,69 @@
             <select id="sample">
               <option value="sample">Orders · missing values</option>
               <option value="second">Visits · trends and charts</option>
-              <option value="rides">Bike rentals · archived calculation</option>
+              <option value="rides">Bike rentals · seven daily totals</option>
             </select>
             <details>
               <summary id="summary">Preview data</summary>
               <div class="scroll" id="data"></div>
               <pre id="schema"></pre>
             </details>
-            <label for="mode">Verification mode</label
-            ><select id="mode">
-              <option value="offline">V1 · Deterministic</option>
-              <option value="semantic">V2 · Experimental · local Qwen3</option>
-            </select>
+            <div id="localMode" hidden>
+              <label for="mode">Verification mode</label
+              ><select id="mode">
+                <option value="offline">V1 · Deterministic</option>
+                <option value="semantic">
+                  V2 · Experimental · local Qwen3
+                </option>
+              </select>
+            </div>
             <p class="note" id="hint"></p>
             <div class="row">
-              <label for="report">Analytical report</label
+              <label for="report"
+                ><span class="stepnum">02</span> Add claims</label
               ><button id="help" class="link">Syntax guide</button>
             </div>
+            <p class="note" id="formatNote">
+              Use one structured claim per line. Build a claim below or follow
+              the examples.
+            </p>
+            <details id="builder">
+              <summary>Build a claim</summary>
+              <form id="construct">
+                <div class="buildergrid">
+                  <label
+                    >Calculation<select id="op">
+                      <option>Count rows</option>
+                      <option>Sum</option>
+                      <option>Mean</option>
+                      <option>Median</option>
+                      <option>Missing</option>
+                      <option>Count</option>
+                    </select></label
+                  >
+                  <label id="measure"
+                    >Column<select id="column"></select
+                  ></label>
+                  <label>Filter by<select id="filter"></select></label>
+                  <label hidden id="match"
+                    >Equals<input
+                      id="condition"
+                      placeholder="e.g. East"
+                      maxlength="60"
+                  /></label>
+                  <label
+                    >Claimed value<input
+                      id="expected"
+                      type="number"
+                      step="any"
+                      placeholder="e.g. 24"
+                      required
+                  /></label>
+                </div>
+                <output id="syntax"></output>
+                <button type="submit">Add to report ↓</button>
+              </form>
+            </details>
             <textarea
               id="report"
               maxlength="5000"
@@ -214,12 +270,14 @@
           </div>
           <div class="outputs">
             <div class="row">
-              <h3>Claim review</h3>
+              <h3><span class="stepnum">03</span> Review results</h3>
               <button id="save" disabled>
                 <svg><use href="#down" /></svg> Export JSON
               </button>
             </div>
+            <div id="runtime" role="status" hidden></div>
             <div id="status" role="status"></div>
+            <button id="retry" hidden>Retry audit</button>
             <div id="stats"></div>
             <div id="list"></div>
             <div id="inline"></div>
@@ -257,6 +315,29 @@
             </div>
             <div id="chart"></div>
             <div id="finding"></div>
+            <details class="methodNotes">
+              <summary>How the methods differ</summary>
+              <p>
+                V1 runs structured claims against table rows. Cell matching
+                looks for the last number in the data. The Qwen judge sees the
+                CSV and claim. In E001, the summaries variant also receives
+                descriptive statistics.
+              </p>
+              <p>
+                In E008 and E009, the experimental V2 parser sees headers, types
+                and example categories. The parser-only and validated arms use
+                the same model output and deterministic executor. Only the
+                latter adds semantic checks. V2 can reject useful plans or
+                accept the wrong calculation.
+              </p>
+              <a
+                class="link"
+                href="https://github.com/anyaa-v/veritas-ai-auditor/tree/main/v2"
+                target="_blank"
+                rel="noopener"
+                >Experimental V2 · Local setup ↗</a
+              >
+            </details>
           </div>
         </div>
       </section>
@@ -287,10 +368,6 @@ Change units by year is 5%
 Correlation units cost is 0.3
 Sum units is 800 | chart: 900</pre
       >
-      <p>
-        V2 accepts natural sentences locally. Check the Interpretation node
-        before relying on a result.
-      </p>
     </dialog>
   </body>
 </html>

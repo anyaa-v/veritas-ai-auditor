@@ -60,7 +60,14 @@ with sync_playwright() as p:
         page.locator("#status:not(.busy):not(:empty)").wait_for()
         print(name, page.inner_text("#status"), errors, flush=True)
         assert page.locator("#list button").count() == 5
-        assert page.locator("#mode option[value=semantic]").is_disabled()
+        assert page.locator("#mode").count() == 0
+        assert page.locator("#motion").is_hidden()
+        assert page.locator("#list .UNSUPPORTED").count() == 1
+        for key, answer in [("second", "26"), ("rides", "13,846")]:
+            page.select_option("#sample", key)
+            page.wait_for_selector("#list .values")
+            assert answer in page.inner_text("#list")
+        page.on("requestfailed", lambda r: print("Blocked", r.url, flush=True))
         ctx.set_offline(True)
         page.set_input_files(
             "#file", dict(name="private.csv", mimeType="text/csv", buffer=raw.encode())
@@ -74,6 +81,7 @@ with sync_playwright() as p:
             page.click("#save")
         obj = json.loads(ev.value.path().read_text())
         assert "Pyodide" in obj["execution"]
+        assert [a["actual"] for a in obj["claims"][:5]] == [39, 5.75, 4, 50, 26.5]
         refs = engine.audit(engine.read(raw), report)
         assert len(obj["claims"]) == len(refs)
         for a, r in zip(obj["claims"], refs):
@@ -93,6 +101,40 @@ with sync_playwright() as p:
             "button", name="Subset", exact=True
         ).click()
         assert "alpha" in page.inner_text("#explorer").lower()
+        page.click('nav a[href="#lab"]')
+        page.set_input_files(
+            "#file",
+            dict(
+                name="energy.csv",
+                mimeType="text/csv",
+                buffer=b"zone,kwh\nEast,6\nWest,18\nEast,15\n",
+            ),
+        )
+        page.get_by_text("0 claims reviewed", exact=True).wait_for(timeout=8000)
+        page.click("#builder summary")
+        page.select_option("#op", "Sum")
+        page.select_option("#column", "kwh")
+        page.select_option("#filter", "zone")
+        page.fill("#condition", "East")
+        page.fill("#expected", "20")
+        page.click("#construct button")
+        assert page.input_value("#report") == "Sum kwh where zone=East is 20"
+        page.fill(
+            "#report",
+            page.input_value("#report") + "\nMean kwh is 13\nZone causes usage.",
+        )
+        page.click("#run")
+        page.wait_for_selector("#list .CONTRADICTED", timeout=8000)
+        with page.expect_download() as ev:
+            page.click("#save")
+        rows = json.loads(ev.value.path().read_text())["claims"]
+        assert [(r["verdict"], r["actual"], r["delta"]) for r in rows] == [
+            ("CONTRADICTED", 21, 1),
+            ("VERIFIED", 13, 0),
+            ("UNSUPPORTED", None, None),
+        ]
+        page.fill("#report", "Count rows is 3")
+        assert page.is_disabled("#save") and not page.locator("#list button").count()
         assert not errors and all(m == "GET" and "/audit" not in u for m, u in log), (
             errors,
             log,
