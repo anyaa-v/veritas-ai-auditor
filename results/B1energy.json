@@ -1,0 +1,293 @@
+[
+  {
+    "model": "qwen3:8b",
+    "think": false,
+    "stream": false,
+    "prompt": "year,region,units,cost\n2021,East,75,\n2021,West,19,14\n2021,East,40,10\n2021,West,16,43\n2021,East,27,27\n2021,West,94,50\n2021,East,61,32\n2021,West,74,\n2022,East,84,19\n2022,West,81,35\n2022,East,80,26\n2022,West,84,54\n2022,East,22,7\n2022,West,87,24\n2022,East,50,\n2022,West,29,36\n2023,East,54,8\n2023,West,79,33\n2023,East,44,14\n2023,West,15,40\n2023,East,67,24\n2023,West,68,\n2023,East,77,28\n2023,West,49,13\n2024,East,34,16\n2024,West,89,15\n2024,East,10,14\n2024,West,28,45\n\nCheck these numbered claims. VERIFIED for correct, CONTRADICTED for incorrect including wrong methods or charts, UNSUPPORTED for missing evidence or causal overreach, UNVERIFIABLE for ambiguity. Return a JSON object keyed by claim number.\n0. Mean units is 54.89\n1. Sum units is 1544\n2. Median units is 57.5\n3. Count rows is 28\n4. Missing cost is 4\n5. Count cost is 28\n6. Mean profit is 100\n7. Average units is 54.89\n8. Sum units where region=East is 725\n9. Sum units where region=East is 1537\n10. Share region=East is 50% | denominator: 7\n11. Mean units is 54.89 | used: sum units\n12. Sum units where region=East is 725 | used: sum units\n13. Mean units is 54.89 | used: mean cost\n14. Sum units where year=2021 is 406 | used: sum units where year=2022\n15. Sum units is 1537 | chart: 1538\n16. Cost causes units\n17. Units always increase worldwide\n18. Sales look healthy\n19. Mean units where year=2030 is 0\n20. Change units by year is -20.69%\n21. Trend units by year is down\n22. On average, units reached 54.89\n23. Higher costs drove demand\n24. Mean units is about 50\n25. Total units is 1547\n26. Sum units is 1537 | chart: 1537\n",
+    "options": {
+      "seed": 713,
+      "temperature": 0,
+      "num_ctx": 4096,
+      "num_predict": 900
+    },
+    "format": {
+      "type": "object",
+      "properties": {
+        "0": {
+          "type": "string",
+          "enum": [
+            "VERIFIED",
+            "CONTRADICTED",
+            "UNSUPPORTED",
+            "UNVERIFIABLE"
+          ]
+        },
+        "1": {
+          "type": "string",
+          "enum": [
+            "VERIFIED",
+            "CONTRADICTED",
+            "UNSUPPORTED",
+            "UNVERIFIABLE"
+          ]
+        },
+        "2": {
+          "type": "string",
+          "enum": [
+            "VERIFIED",
+            "CONTRADICTED",
+            "UNSUPPORTED",
+            "UNVERIFIABLE"
+          ]
+        },
+        "3": {
+          "type": "string",
+          "enum": [
+            "VERIFIED",
+            "CONTRADICTED",
+            "UNSUPPORTED",
+            "UNVERIFIABLE"
+          ]
+        },
+        "4": {
+          "type": "string",
+          "enum": [
+            "VERIFIED",
+            "CONTRADICTED",
+            "UNSUPPORTED",
+            "UNVERIFIABLE"
+          ]
+        },
+        "5": {
+          "type": "string",
+          "enum": [
+            "VERIFIED",
+            "CONTRADICTED",
+            "UNSUPPORTED",
+            "UNVERIFIABLE"
+          ]
+        },
+        "6": {
+          "type": "string",
+          "enum": [
+            "VERIFIED",
+            "CONTRADICTED",
+            "UNSUPPORTED",
+            "UNVERIFIABLE"
+          ]
+        },
+        "7": {
+          "type": "string",
+          "enum": [
+            "VERIFIED",
+            "CONTRADICTED",
+            "UNSUPPORTED",
+            "UNVERIFIABLE"
+          ]
+        },
+        "8": {
+          "type": "string",
+          "enum": [
+            "VERIFIED",
+            "CONTRADICTED",
+            "UNSUPPORTED",
+            "UNVERIFIABLE"
+          ]
+        },
+        "9": {
+          "type": "string",
+          "enum": [
+            "VERIFIED",
+            "CONTRADICTED",
+            "UNSUPPORTED",
+            "UNVERIFIABLE"
+          ]
+        },
+        "10": {
+          "type": "string",
+          "enum": [
+            "VERIFIED",
+            "CONTRADICTED",
+            "UNSUPPORTED",
+            "UNVERIFIABLE"
+          ]
+        },
+        "11": {
+          "type": "string",
+          "enum": [
+            "VERIFIED",
+            "CONTRADICTED",
+            "UNSUPPORTED",
+            "UNVERIFIABLE"
+          ]
+        },
+        "12": {
+          "type": "string",
+          "enum": [
+            "VERIFIED",
+            "CONTRADICTED",
+            "UNSUPPORTED",
+            "UNVERIFIABLE"
+          ]
+        },
+        "13": {
+          "type": "string",
+          "enum": [
+            "VERIFIED",
+            "CONTRADICTED",
+            "UNSUPPORTED",
+            "UNVERIFIABLE"
+          ]
+        },
+        "14": {
+          "type": "string",
+          "enum": [
+            "VERIFIED",
+            "CONTRADICTED",
+            "UNSUPPORTED",
+            "UNVERIFIABLE"
+          ]
+        },
+        "15": {
+          "type": "string",
+          "enum": [
+            "VERIFIED",
+            "CONTRADICTED",
+            "UNSUPPORTED",
+            "UNVERIFIABLE"
+          ]
+        },
+        "16": {
+          "type": "string",
+          "enum": [
+            "VERIFIED",
+            "CONTRADICTED",
+            "UNSUPPORTED",
+            "UNVERIFIABLE"
+          ]
+        },
+        "17": {
+          "type": "string",
+          "enum": [
+            "VERIFIED",
+            "CONTRADICTED",
+            "UNSUPPORTED",
+            "UNVERIFIABLE"
+          ]
+        },
+        "18": {
+          "type": "string",
+          "enum": [
+            "VERIFIED",
+            "CONTRADICTED",
+            "UNSUPPORTED",
+            "UNVERIFIABLE"
+          ]
+        },
+        "19": {
+          "type": "string",
+          "enum": [
+            "VERIFIED",
+            "CONTRADICTED",
+            "UNSUPPORTED",
+            "UNVERIFIABLE"
+          ]
+        },
+        "20": {
+          "type": "string",
+          "enum": [
+            "VERIFIED",
+            "CONTRADICTED",
+            "UNSUPPORTED",
+            "UNVERIFIABLE"
+          ]
+        },
+        "21": {
+          "type": "string",
+          "enum": [
+            "VERIFIED",
+            "CONTRADICTED",
+            "UNSUPPORTED",
+            "UNVERIFIABLE"
+          ]
+        },
+        "22": {
+          "type": "string",
+          "enum": [
+            "VERIFIED",
+            "CONTRADICTED",
+            "UNSUPPORTED",
+            "UNVERIFIABLE"
+          ]
+        },
+        "23": {
+          "type": "string",
+          "enum": [
+            "VERIFIED",
+            "CONTRADICTED",
+            "UNSUPPORTED",
+            "UNVERIFIABLE"
+          ]
+        },
+        "24": {
+          "type": "string",
+          "enum": [
+            "VERIFIED",
+            "CONTRADICTED",
+            "UNSUPPORTED",
+            "UNVERIFIABLE"
+          ]
+        },
+        "25": {
+          "type": "string",
+          "enum": [
+            "VERIFIED",
+            "CONTRADICTED",
+            "UNSUPPORTED",
+            "UNVERIFIABLE"
+          ]
+        },
+        "26": {
+          "type": "string",
+          "enum": [
+            "VERIFIED",
+            "CONTRADICTED",
+            "UNSUPPORTED",
+            "UNVERIFIABLE"
+          ]
+        }
+      },
+      "required": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20",
+        "21",
+        "22",
+        "23",
+        "24",
+        "25",
+        "26"
+      ]
+    }
+  },
+  "{\n  \"0\": \"VERIFIED\",\n  \"1\": \"VERIFIED\",\n  \"2\": \"CONTRADICTED\",\n  \"3\": \"CONTRADICTED\",\n  \"4\": \"VERIFIED\",\n  \"5\": \"CONTRADICTED\",\n  \"6\": \"UNVERIFIABLE\",\n  \"7\": \"VERIFIED\",\n  \"8\": \"VERIFIED\",\n  \"9\": \"CONTRADICTED\",\n  \"10\": \"UNSUPPORTED\",\n  \"11\": \"VERIFIED\",\n  \"12\": \"VERIFIED\",\n  \"13\": \"CONTRADICTED\",\n  \"14\": \"CONTRADICTED\",\n  \"15\": \"CONTRADICTED\",\n  \"16\": \"UNSUPPORTED\",\n  \"17\": \"CONTRADICTED\",\n  \"18\": \"UNVERIFIABLE\",\n  \"19\": \"CONTRADICTED\",\n  \"20\": \"CONTRADICTED\",\n  \"21\": \"VERIFIED\",\n  \"22\": \"VERIFIED\",\n  \"23\": \"UNSUPPORTED\",\n  \"24\": \"CONTRADICTED\",\n  \"25\": \"CONTRADICTED\",\n  \"26\": \"VERIFIED\"\n}",
+  29948780042
+]
