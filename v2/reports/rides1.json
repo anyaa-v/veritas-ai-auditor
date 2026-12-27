@@ -1,0 +1,44 @@
+{
+  "request": {
+    "model": "qwen3:8b",
+    "stream": false,
+    "think": false,
+    "prompt": "Write a polished short narrative report in English prose for a manager. Each JSON field must be a complete standalone English sentence including the metric name and its value. Use digits, no other numbers or dates. Round to two decimals. Use varied natural wording.\ndteday,registered,casual,cnt\n2011-04-01,1920,307,2227\n2011-04-02,1354,898,2252\n2011-04-03,1598,1651,3249\n2011-04-04,2381,734,3115\n2011-04-05,1628,167,1795\n2011-04-06,2395,413,2808\n2011-04-07,2570,571,3141\n",
+    "options": {
+      "temperature": 0,
+      "seed": 713,
+      "num_ctx": 4096,
+      "num_predict": 320
+    },
+    "format": {
+      "type": "object",
+      "properties": {
+        "sentence about the total registered": {
+          "type": "string"
+        },
+        "sentence about the average casual": {
+          "type": "string"
+        },
+        "sentence about the median cnt": {
+          "type": "string"
+        },
+        "sentence about the number of data rows": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "sentence about the total registered",
+        "sentence about the average casual",
+        "sentence about the median cnt",
+        "sentence about the number of data rows"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "response": "{\n  \"sentence about the total registered\": \"The total registered users for the period is 12,658.\",\n  \"sentence about the average casual\": \"The average casual users per day is 1,028.50.\",\n  \"sentence about the median cnt\": \"The median count of total users is 2,252.00.\",\n  \"sentence about the number of data rows\": \"The number of data rows recorded is 7.00.\"\n}",
+  "done_reason": "stop",
+  "total_duration": 18331515791,
+  "eval_count": 132,
+  "prompt_eval_count": 253,
+  "model": "qwen3:8b"
+}

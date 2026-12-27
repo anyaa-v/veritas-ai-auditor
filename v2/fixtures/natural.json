@@ -1,0 +1,274 @@
+[
+  {
+    "id": "n01",
+    "dataset": "rides1",
+    "group": "rides1",
+    "text": "The total registered users for the period is 12,658.",
+    "plans": [
+      [
+        "sum",
+        "registered",
+        "",
+        "",
+        "12658",
+        "number",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "n02",
+    "dataset": "rides1",
+    "group": "rides1",
+    "text": "The average casual users per day is 1,028.50.",
+    "plans": [
+      [
+        "mean",
+        "casual",
+        "",
+        "",
+        "1028.50",
+        "number",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "n03",
+    "dataset": "rides1",
+    "group": "rides1",
+    "text": "The median count of total users is 2,252.00.",
+    "plans": [
+      [
+        "median",
+        "cnt",
+        "",
+        "",
+        "2252.00",
+        "number",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "n04",
+    "dataset": "rides1",
+    "group": "rides1",
+    "text": "The number of data rows recorded is 7.00.",
+    "plans": [
+      [
+        "count",
+        "rows",
+        "",
+        "",
+        "7.00",
+        "number",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "n05",
+    "dataset": "rides2",
+    "group": "rides2",
+    "text": "The total registered users for the period is 35686.",
+    "plans": [
+      [
+        "sum",
+        "registered",
+        "",
+        "",
+        "35686",
+        "number",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "n06",
+    "dataset": "rides2",
+    "group": "rides2",
+    "text": "The average casual users across the days is 928.83.",
+    "plans": [
+      [
+        "mean",
+        "casual",
+        "",
+        "",
+        "928.83",
+        "number",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "n07",
+    "dataset": "rides2",
+    "group": "rides2",
+    "text": "The median count of total users is 5572.00.",
+    "plans": [
+      [
+        "median",
+        "cnt",
+        "",
+        "",
+        "5572.00",
+        "number",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "n08",
+    "dataset": "rides2",
+    "group": "rides2",
+    "text": "The number of data rows recorded is 7.00.",
+    "plans": [
+      [
+        "count",
+        "rows",
+        "",
+        "",
+        "7.00",
+        "number",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "n09",
+    "dataset": "France",
+    "group": "France",
+    "text": "The total units for the period is 5340.",
+    "plans": [
+      [
+        "sum",
+        "units",
+        "",
+        "",
+        "5340",
+        "number",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "n10",
+    "dataset": "France",
+    "group": "France",
+    "text": "The average orders for the period is 21.",
+    "plans": [
+      [
+        "mean",
+        "orders",
+        "",
+        "",
+        "21",
+        "number",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "n11",
+    "dataset": "France",
+    "group": "France",
+    "text": "The median lines for the period is 419.",
+    "plans": [
+      [
+        "median",
+        "lines",
+        "",
+        "",
+        "419",
+        "number",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "n12",
+    "dataset": "France",
+    "group": "France",
+    "text": "The number of data rows for the period is 21.",
+    "plans": [
+      [
+        "count",
+        "rows",
+        "",
+        "",
+        "21",
+        "number",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "n13",
+    "dataset": "Germany",
+    "group": "Germany",
+    "text": "The total units across all periods amount to 4245.",
+    "plans": [
+      [
+        "sum",
+        "units",
+        "",
+        "",
+        "4245",
+        "number",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "n14",
+    "dataset": "Germany",
+    "group": "Germany",
+    "text": "The average orders per period is 19.",
+    "plans": [
+      [
+        "mean",
+        "orders",
+        "",
+        "",
+        "19",
+        "number",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "n15",
+    "dataset": "Germany",
+    "group": "Germany",
+    "text": "The median lines per period is 296.",
+    "plans": [
+      [
+        "median",
+        "lines",
+        "",
+        "",
+        "296",
+        "number",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "n16",
+    "dataset": "Germany",
+    "group": "Germany",
+    "text": "The number of data rows in the dataset is 19.",
+    "plans": [
+      [
+        "count",
+        "rows",
+        "",
+        "",
+        "19",
+        "number",
+        ""
+      ]
+    ]
+  }
+]
