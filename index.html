@@ -1,0 +1,41 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>VERITAS • Evidence audit</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f6;color:#172e37;font:15px/1.5 system-ui}header{background:#102f39;color:white;padding:19px 5%;display:flex;align-items:center;gap:18px}b.logo{letter-spacing:4px;font-size:21px}header span{color:#a5dbd0}main{max-width:1320px;margin:auto;padding:28px 4%}h1{font-size:34px;letter-spacing:-1px;margin:0 0 20px}section,details.panel{background:white;border:1px solid #dce4e6;border-radius:14px;padding:22px;min-width:0}article{display:grid;grid-template-columns:34% 1fr;gap:20px}h2{font-size:18px;margin:0 0 14px}button,select{border:1px solid #cad8da;background:white;border-radius:8px;padding:10px;color:inherit;cursor:pointer;font-weight:600}button:hover,button.active{background:#e3f6f1}textarea,input,select{width:100%;margin:8px 0 14px}textarea,pre{font:13px/1.65 monospace;background:#f7f9fa;padding:12px;border:1px solid #dde4e6;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere}textarea{height:200px}pre{max-height:260px;overflow:auto}#run{background:#087769;color:white;width:100%;padding:14px}summary,label{cursor:pointer;font-weight:600}details{margin:14px 0}#status{margin-left:auto}small{color:#536b77}#list button{display:flex;justify-content:space-between;gap:10px;text-align:left;width:100%;margin:6px 0;overflow-wrap:anywhere}i{font:700 11px system-ui;color:#087769;background:#def4eb;padding:4px 8px;border-radius:5px;height:fit-content}.CONTRADICTED{background:#ffe5df;color:#ab381c}.UNSUPPORTED,.UNVERIFIABLE{color:#825811;background:#fff1ce}#graph{display:flex;gap:5px;align-items:center;flex-wrap:wrap}#graph button{font-size:12px}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:7px;border-bottom:1px solid #dde4e6}#data{overflow:auto}#save{float:right}progress{width:100%;accent-color:#087769}@media(max-width:800px){article{display:block}section{margin-bottom:14px}header span{display:none}}
+</style>
+<header><b class=logo>VERITAS</b><span>Evidence-Grounded AI Auditor</span><strong id=status>Offline</strong></header>
+<main><h1>Audit workspace</h1><article><section><h2>Investigation</h2><select id=sample><option value=sample>Orders · scope and missing values</option><option value=second>Visits · trends and chart checks</option></select><label>Use your own CSV<input type=file accept=.csv id=file></label><details><summary id=summary>Dataset profile</summary><div id=data></div><pre id=schema></pre></details>
+<label>Analytical report<textarea id=report></textarea></label><button id=run>Run audit →</button><progress id=progress value=0></progress>
+<details><summary>Supported phrasing</summary>Use one statement per line. Replace names with single-word headers. Examples use the sample schema.<pre>Count rows is 24
+Mean units where region=East is 45
+Share region=West is 50%
+Top units by region is East
+Correlation units cost is 0.3
+Ratio units cost is 2
+Change units by year is 5%
+Mean units is 40 | used: sum units
+Sum units is 800 | chart: 900</pre></details></section>
+<section><button id=save>Export JSON ↓</button><h2>Claim review</h2><small id=stats></small><div id=list></div><hr style="border:1px solid #edf1f2;margin:20px 0"><h2 id=result></h2><div id=reason></div><p><small>SELECT AN EVIDENCE NODE</small></p><div id=graph></div><pre id=detail></pre></section></article>
+<details class=panel open><summary>Held-out experiments · 81 controlled cases</summary><div style="overflow:auto"><table id=metrics></table></div><small>Coverage counts verified and contradicted decisions. Local model timing is amortized per batch.</small></details></main>
+<script>
+const $=id=>document.getElementById(id), el=(tag,v)=>{let n=document.createElement(tag);n.textContent=v;return n}
+let csv,last;
+function table(node,rows){node.replaceChildren();rows.forEach((r,i)=>{let tr=el('tr','');r.forEach(v=>tr.append(el(i?'td':'th',v)));node.append(tr)})}
+function show(a,b){
+document.querySelectorAll('#list button').forEach(x=>x.classList.toggle('active',x===b))
+$('result').textContent='Reported '+(a.expected??'—')+'   →   Reconstructed '+(a.actual??'—')
+$('reason').textContent=a.category+' · '+a.severity+' severity'+(a.delta==null?'':' · Δ '+Number(a.delta.toFixed(5)))
+$('graph').replaceChildren()
+for(let [k,v] of Object.entries({CSV:a.source,Subset:{filters:a.filters,zeroBasedRows:a.rows},Operation:[a.operation,a.variables,a.steps],Result:[a.actual,a.delta],Claim:[a.text,a.dependencies],Verdict:[a.verdict,a.category]})){
+let n=el('button',k);n.onclick=()=>{$('detail').textContent=JSON.stringify(v,null,2);[...$('graph').children].forEach(x=>x.classList.toggle('active',x===n))};if(k!='CSV')$('graph').append('→');$('graph').append(n);if(k=='Subset')n.click()}}
+async function run(){
+$('run').disabled=true;$('progress').removeAttribute('value');$('status').textContent='Reconstructing…';last=null;for(let k of ['list','graph','detail','reason','stats','result','schema','data','summary'])$(k).replaceChildren()
+try{let x=await(await fetch('/audit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({csv,report:$('report').value})})).json();if(x.error)throw Error(x.error)
+last=x;let p=x.profile;$('summary').textContent=p.rows+' rows · '+Object.keys(p.columns).length+' columns · Preview';table($('data'),[Object.keys(p.columns),...p.preview]);$('schema').textContent=JSON.stringify({...p,preview:undefined},null,2)
+let counts={};for(let a of x.claims){let b=el('button',a.text);let i=el('i',a.verdict);i.className=a.verdict;b.append(i);b.onclick=()=>show(a,b);$('list').append(b);counts[a.category+' ('+a.severity+')']=(counts[a.category+' ('+a.severity+')']||0)+1}
+$('stats').textContent=Object.entries(counts).map(([k,v])=>v+' '+k).join(' · ');$('list').firstChild?.click();$('status').textContent=x.claims.length+' claims reviewed'
+}catch(e){$('status').textContent=e.message}finally{$('run').disabled=false;$('progress').value=1}}
+$('sample').onchange=async()=>{let k=$('sample').value;$('file').value='';csv=await(await fetch('/'+k)).text();$('report').value=k=='sample'?'Count rows is 24.\nShare region=East is 50%.\nMissing cost is 0.\nCost causes units.\nSales look healthy.':'Trend units by year is up.\nCount rows is 26 | chart: 30.\nMedian units is 50.';run()}
+$('file').onchange=async()=>{csv=await $('file').files[0].text();$('report').value='';run()}
+$('run').onclick=run;$('save').onclick=()=>{if(!last)return;let a=el('a','');a.href=URL.createObjectURL(new Blob([JSON.stringify(last,null,2)]));a.download='audit.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+$('sample').onchange();fetch('/metrics').then(r=>r.json()).then(m=>table($('metrics'),[['Method','Macro F1','Accuracy','Coverage','Selective accuracy','ms'],...Object.entries(m).map(([k,x])=>[k,...['macro','accuracy','coverage','selective','ms'].map(j=>x[j].toFixed(3))])]))
+</script>
