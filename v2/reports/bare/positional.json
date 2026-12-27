@@ -1,0 +1,274 @@
+[
+  {
+    "id": "n01",
+    "dataset": "rides1",
+    "group": "rides1",
+    "text": "14556",
+    "plans": [
+      [
+        "sum",
+        "registered",
+        "",
+        "",
+        "14556",
+        "number",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "n02",
+    "dataset": "rides1",
+    "group": "rides1",
+    "text": "857.00",
+    "plans": [
+      [
+        "mean",
+        "casual",
+        "",
+        "",
+        "857.00",
+        "number",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "n03",
+    "dataset": "rides1",
+    "group": "rides1",
+    "text": "3141",
+    "plans": [
+      [
+        "median",
+        "cnt",
+        "",
+        "",
+        "3141",
+        "number",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "n04",
+    "dataset": "rides1",
+    "group": "rides1",
+    "text": "7",
+    "plans": [
+      [
+        "count",
+        "rows",
+        "",
+        "",
+        "7",
+        "number",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "n05",
+    "dataset": "rides2",
+    "group": "rides2",
+    "text": "14520",
+    "plans": [
+      [
+        "sum",
+        "registered",
+        "",
+        "",
+        "14520",
+        "number",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "n06",
+    "dataset": "rides2",
+    "group": "rides2",
+    "text": "625.00",
+    "plans": [
+      [
+        "mean",
+        "casual",
+        "",
+        "",
+        "625.00",
+        "number",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "n07",
+    "dataset": "rides2",
+    "group": "rides2",
+    "text": "6233.00",
+    "plans": [
+      [
+        "median",
+        "cnt",
+        "",
+        "",
+        "6233.00",
+        "number",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "n08",
+    "dataset": "rides2",
+    "group": "rides2",
+    "text": "7",
+    "plans": [
+      [
+        "count",
+        "rows",
+        "",
+        "",
+        "7",
+        "number",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "n09",
+    "dataset": "France",
+    "group": "France",
+    "text": "14584",
+    "plans": [
+      [
+        "sum",
+        "units",
+        "",
+        "",
+        "14584",
+        "number",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "n10",
+    "dataset": "France",
+    "group": "France",
+    "text": "18.38",
+    "plans": [
+      [
+        "mean",
+        "orders",
+        "",
+        "",
+        "18.38",
+        "number",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "n11",
+    "dataset": "France",
+    "group": "France",
+    "text": "448.5",
+    "plans": [
+      [
+        "median",
+        "lines",
+        "",
+        "",
+        "448.5",
+        "number",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "n12",
+    "dataset": "France",
+    "group": "France",
+    "text": "7",
+    "plans": [
+      [
+        "count",
+        "rows",
+        "",
+        "",
+        "7",
+        "number",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "n13",
+    "dataset": "Germany",
+    "group": "Germany",
+    "text": "12997",
+    "plans": [
+      [
+        "sum",
+        "units",
+        "",
+        "",
+        "12997",
+        "number",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "n14",
+    "dataset": "Germany",
+    "group": "Germany",
+    "text": "25.67",
+    "plans": [
+      [
+        "mean",
+        "orders",
+        "",
+        "",
+        "25.67",
+        "number",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "n15",
+    "dataset": "Germany",
+    "group": "Germany",
+    "text": "577",
+    "plans": [
+      [
+        "median",
+        "lines",
+        "",
+        "",
+        "577",
+        "number",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "n16",
+    "dataset": "Germany",
+    "group": "Germany",
+    "text": "14",
+    "plans": [
+      [
+        "count",
+        "rows",
+        "",
+        "",
+        "14",
+        "number",
+        ""
+      ]
+    ]
+  }
+]

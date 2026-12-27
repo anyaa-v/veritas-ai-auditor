@@ -1,0 +1,20 @@
+{
+  "request": {
+    "model": "qwen3:8b",
+    "stream": false,
+    "think": false,
+    "prompt": "As a data analyst, write a short English briefing on the CSV below. Write four natural, standalone declarative sentences, one per line. No bullets, headings or commentary. Report in order the total units, the arithmetic average of orders, the median of lines, and the number of data rows. Give one numeric figure per sentence in digits, rounding to two decimal places as needed. Avoid dates and other numbers.\nperiod,units,orders,lines\n201102,4245,19,296\n201103,7739,32,577\n201104,5764,23,440\n201105,12997,42,764\n201106,7470,24,653\n201107,9096,33,755\n201108,9641,39,795\n",
+    "options": {
+      "temperature": 0,
+      "seed": 713,
+      "num_ctx": 4096,
+      "num_predict": 240
+    }
+  },
+  "response": "12997  \n25.67  \n577  \n14",
+  "done_reason": "stop",
+  "total_duration": 3379445500,
+  "eval_count": 19,
+  "prompt_eval_count": 241,
+  "model": "qwen3:8b"
+}
